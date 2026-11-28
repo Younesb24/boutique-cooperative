@@ -1,0 +1,6 @@
+[
+  { "id": "huile-olive-1l", "name": "Huile d'olive extra vierge 1 L", "price": 90, "category": "huile", "origin": "Oriental", "weight": "1 L", "description": "Huile d'olive pressée à froid.", "image": "" },
+  { "id": "huile-olive-5l", "name": "Huile d'olive extra vierge 5 L", "price": 400, "category": "huile", "origin": "Oriental", "weight": "5 L", "description": "Format familial.", "image": "" },
+  { "id": "panier-osier", "name": "Panier en osier tressé", "price": 150, "category": "artisanat", "origin": "Oriental", "weight": "600 g", "description": "Tressé à la main par les artisanes de la coopérative.", "image": "" },
+  { "id": "tapis-laine", "name": "Petit tapis en laine", "price": 350, "category": "artisanat", "origin": "Oriental", "weight": "2 kg", "description": "Laine naturelle, motifs traditionnels.", "image": "" }
+]
