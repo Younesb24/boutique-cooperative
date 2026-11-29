@@ -1,12 +1,21 @@
 # Boutique en ligne de la coopérative
 
-Catalogue → panier → commande envoyée sur WhatsApp. Projet Scrum : Next.js + Vercel, suivi dans Jira.
+Catalogue → panier → commande envoyée sur WhatsApp. Projet Scrum du module Gestion de Projet Informatique (ENSA Oujda, 2026/2027) : Next.js + Vercel, suivi dans Jira.
+
+**Product Goal :** permettre à une coopérative locale de l'Oriental de vendre son huile d'olive et son artisanat en ligne : le client parcourt le catalogue, remplit son panier et envoie sa commande en un clic sur WhatsApp.
+
+## Liens
+| Quoi | Lien |
+|---|---|
+| Site de démo (Vercel) | https://boutique-cooperative.vercel.app/ |
+| Tableau Scrum (Jira) | https://scrumgroupe12.atlassian.net |
+| Product Goal et Definition of Done | Jira → espace Coopérative → onglet Docs |
 
 ## Équipe
 | Membre | Rôle |
 |---|---|
 | Younes BOUAZZAOUI | Product Owner + Developer |
-| Yasmine LARRACH | Scrum Master + Developer |
+| Yasmine LARRACH | Scrum Master (Sprints 1 et 2) + Developer |
 | Ilias AMRANI | Developer — repo et mise en ligne |
 | Maroua OURIEMCHI | Developer — tests et lien WhatsApp |
 
@@ -18,6 +27,8 @@ npm run dev                  # http://localhost:3000
 ```
 
 ## Où coder chaque story (Sprint 1)
+La clé Jira de chaque story est visible dans le backlog (ex. COOP-12). Dans le code, les emplacements sont marqués `TODO US-x`, où x est le numéro de la story dans l'ordre du backlog.
+
 | Story | Fichier(s) |
 |---|---|
 | US-1 Liste des produits | `app/page.js`, `components/ProductCard.js` |
@@ -27,17 +38,21 @@ npm run dev                  # http://localhost:3000
 | US-5 Infos client | `app/commande/page.js` |
 | US-6 Envoi WhatsApp | `app/commande/page.js`, `lib/whatsapp.js` |
 
-Les produits sont dans `data/products.json`. Chaque emplacement à coder est marqué `TODO US-x`.
+Les produits sont dans `data/products.json`.
 
-## Règles Git
-1. Une branche par story : `feature/US-3-ajout-panier`
-2. Pull Request vers `main`, relue par un autre membre (le template contient la Definition of Done)
-3. Jamais de push direct sur `main`
-4. Chaque PR a une preview Vercel : la vérifier avant de merger
+## Règles Git (obligatoires pour que Jira affiche notre travail)
+Jira relie GitHub à un ticket **uniquement** grâce à sa clé `COOP-XX`.
+
+1. Une branche par story, qui commence par la clé Jira : `COOP-12-ajout-panier`
+2. Chaque commit commence par la clé : `COOP-12 ajoute le bouton Ajouter au panier`
+3. Pull Request vers `main`, titre qui commence par la clé : `COOP-12 Ajout au panier`
+4. La PR est relue et approuvée par un autre membre (le modèle de PR contient la Definition of Done)
+5. Jamais de push direct sur `main` : la branche est protégée
+6. Chaque PR a une preview Vercel : Maroua la teste avant le merge
 
 ## Mise en ligne
-Vercel est relié au repo : chaque merge sur `main` redéploie le site de démo automatiquement.
-Variable d'environnement à définir dans Vercel : `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+Vercel est relié au repo : chaque merge sur `main` redéploie automatiquement le site de démo.
+Variable d'environnement définie dans Vercel : `NEXT_PUBLIC_WHATSAPP_NUMBER` (numéro qui reçoit les commandes de démo).
 
 ## Documentation Scrum
 Captures Jira, burndown et comptes rendus de réunions : dossier `docs/`.

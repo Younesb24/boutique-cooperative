@@ -1,5 +1,5 @@
 ## Story Jira
-<!-- ex : US-3 — Ajouter un produit au panier -->
+<!-- ex : COOP-12 — Ajouter un produit au panier. Le titre de la PR doit aussi commencer par la clé COOP-XX -->
 
 ## Ce que fait cette PR
 
