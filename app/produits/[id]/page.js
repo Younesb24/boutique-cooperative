@@ -15,11 +15,20 @@ export default async function ProductPage({ params }) {
   return (
     <>
       <h1>{product.name}</h1>
+      {product.image ? (
+        <img src={product.image} alt={product.name} className="thumb" />
+      ) : (
+        <div className="thumb placeholder">Photo à venir</div>
+      )}
+      <p>{product.description}</p>
+      <ul>
+        <li>Origine : {product.origin}</li>
+        <li>Poids : {product.weight}</li>
+      </ul>
+      <p><strong>{product.price} DH</strong></p>
+
       <div className="todo">
-        <strong>US-2 à implémenter :</strong> description, origine, poids, prix.<br />
-        <strong>US-3 à implémenter :</strong> choix de quantité + bouton « Ajouter au panier »
-        (client component qui appelle <code>addItem</code> de <code>useCart()</code>).
+        <strong>COOP-12 (Younes) :</strong> sélecteur de quantité + « Ajouter au panier ».
       </div>
     </>
   );
-}
