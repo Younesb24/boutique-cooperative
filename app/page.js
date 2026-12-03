@@ -1,17 +1,16 @@
-import products from "@/data/products.json";
-// import ProductCard from "@/components/ProductCard";
+import Link from "next/link";
 
-// US-1 — Client : voir la liste des produits (photo, nom, prix)
-export default function CataloguePage() {
+export default function ProductCard({ product }) {
   return (
-    <>
-      <h1>Catalogue</h1>
-      <div className="todo">
-        <strong>US-1 à implémenter :</strong> afficher les {products.length} produits de
-        <code> data/products.json</code> avec le composant <code>ProductCard</code>
-        (photo, nom, prix, lien vers la fiche).
-      </div>
-      {/* <div className="grid">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div> */}
-    </>
+    <div className="card">
+      {product.image ? (
+        <img src={product.image} alt={product.name} className="thumb" />
+      ) : (
+        <div className="thumb placeholder">Photo à venir</div>
+      )}
+      <h3>{product.name}</h3>
+      <p><strong>{product.price} DH</strong></p>
+      <Link href={`/produits/${product.id}`}>Voir le produit</Link>
+    </div>
   );
 }
