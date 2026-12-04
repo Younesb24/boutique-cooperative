@@ -7,3 +7,17 @@ a { color: #2f6b3a; }
 .todo { border: 2px dashed #c9a227; background: #fffbea; padding: 12px; border-radius: 8px; margin: 12px 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .card { background: #fff; border: 1px solid #e3e3dc; border-radius: 8px; padding: 12px; }
+.thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+.placeholder { display: flex; align-items: center; justify-content: center; background: #eee; color: #777; }
+.btn { display: inline-block; background: #2f6b3a; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; font-size: 1rem; cursor: pointer; text-decoration: none; }
+.btn:hover { background: #255530; }
+.add-to-cart { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.add-to-cart input { width: 70px; padding: 8px; }
+.success { width: 100%; color: #2f6b3a; margin: 0; }
+.cart-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.cart-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cart-controls { display: flex; align-items: center; gap: 10px; }
+.cart-controls button { width: 32px; height: 32px; font-size: 1.1rem; cursor: pointer; }
+.cart-line-total { font-weight: 600; min-width: 70px; text-align: right; }
+.link-btn { background: none; border: 0; color: #b3261e; cursor: pointer; text-decoration: underline; }
+.cart-total { font-size: 1.2rem; text-align: right; }

@@ -1,12 +1,15 @@
 import Link from "next/link";
 
-// Utilisé par US-1. À compléter : photo, mise en forme du prix.
 export default function ProductCard({ product }) {
   return (
     <div className="card">
-      {/* TODO US-1 : image du produit */}
+      {product.image ? (
+        <img src={product.image} alt={product.name} className="thumb" />
+      ) : (
+        <div className="thumb placeholder">Photo à venir</div>
+      )}
       <h3>{product.name}</h3>
-      <p>{product.price} DH</p>
+      <p><strong>{product.price} DH</strong></p>
       <Link href={`/produits/${product.id}`}>Voir le produit</Link>
     </div>
   );
