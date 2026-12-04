@@ -2,22 +2,14 @@
 
 import { useState } from "react";
 import ClientForm from "../../components/ClientForm";
+import { useCart } from "../../context/CartContext";
 import {
   buildOrderMessage,
   buildWhatsAppLink,
 } from "../../lib/whatsapp";
 
 export default function OrderPage() {
-  // TEMPORAIRE — données de test à retirer avant la Pull Request.
-const items = [
-  { id: 1, name: "Huile d’olive", price: 80, quantity: 2 },
-  { id: 2, name: "Panier artisanal", price: 100, quantity: 1 },
-];
-
-const total = items.reduce(
-  (sum, item) => sum + item.price * item.quantity,
-  0
-);
+const { items, total } = useCart();
   const [error, setError] = useState("");
 
   function handleOrder(customer) {
