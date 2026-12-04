@@ -1,0 +1,81 @@
+
+.form {
+  background: #ffffff;
+  border: 1px solid #dce5dc;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 600px;
+  margin: 25px auto;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.form h2 {
+  color: #2d6636;
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.form p {
+  color: #666;
+  font-size: 14px;
+}
+
+.form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #263328;
+}
+
+.form input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccd5cc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #fafbf9;
+  transition: border-color 0.2s;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #2d6636;
+  box-shadow: 0 0 0 3px rgba(45, 102, 54, 0.12);
+}
+
+.form > div {
+  margin-bottom: 20px;
+}
+
+.form button {
+  width: 100%;
+  padding: 14px;
+  background: #2d6636;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form button:hover {
+  background: #214d29;
+}
+
+.form button:focus-visible {
+  outline: 3px solid #83b88a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .form {
+    padding: 20px;
+    margin: 15px auto;
+  }
+}
