@@ -122,7 +122,7 @@ export default function ClientForm({ onValid }) {
       </div>
 
       <button type="submit">
-        Valider les informations
+       Commander sur WhatsApp
       </button>
 
       {success && (

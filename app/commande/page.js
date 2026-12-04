@@ -1,23 +1,48 @@
 
 "use client";
 
+import { useState } from "react";
 import ClientForm from "../../components/ClientForm";
+import { useCart } from "../../context/CartContext";
+import {
+  buildOrderMessage,
+  buildWhatsAppLink,
+} from "../../lib/whatsapp";
 
 export default function OrderPage() {
+const { items, total } = useCart();
+  const [error, setError] = useState("");
+
+  function handleOrder(customer) {
+    setError("");
+
+    if (items.length === 0) {
+      setError("Votre panier est vide. Ajoutez un produit avant de commander.");
+      return;
+    }
+
+    if (!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) {
+      setError("Le numéro WhatsApp de la coopérative doit être configuré.");
+      return;
+    }
+
+    const message = buildOrderMessage(items, total, customer);
+    const link = buildWhatsAppLink(message);
+
+    window.location.href = link;
+  }
+
   return (
     <>
       <h1>Commande</h1>
 
-      {/* US-5 — Informations client */}
-      <ClientForm />
+      <ClientForm onValid={handleOrder} />
 
-      {/* US-6 — Commande WhatsApp */}
-      <div className="todo">
-        <strong>US-6 à implémenter :</strong> bouton
-        « Commander sur WhatsApp » qui ouvre
-        <code> buildWhatsAppLink(...)</code>
-        (voir <code>lib/whatsapp.js</code>).
-      </div>
+      {error && (
+        <p role="alert" style={{ color: "red" }}>
+          {error}
+        </p>
+      )}
     </>
   );
 }
