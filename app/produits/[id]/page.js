@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import products from "@/data/products.json";
 import AddToCart from "@/components/AddToCart";
+import Link from "next/link";
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -15,6 +16,7 @@ export default async function ProductPage({ params }) {
 
   return (
     <>
+      <Link href="/" className="back-link">← Retour au catalogue</Link>
       <h1>{product.name}</h1>
       {product.image ? (
         <img src={product.image} alt={product.name} className="thumb" />
