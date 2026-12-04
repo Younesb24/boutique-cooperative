@@ -21,3 +21,4 @@ a { color: #2f6b3a; }
 .cart-line-total { font-weight: 600; min-width: 70px; text-align: right; }
 .link-btn { background: none; border: 0; color: #b3261e; cursor: pointer; text-decoration: underline; }
 .cart-total { font-size: 1.2rem; text-align: right; }
+.back-link { display: inline-block; margin-bottom: 8px; }
