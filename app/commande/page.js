@@ -26,7 +26,8 @@ const { items, total } = useCart();
       return;
     }
 
-    const message = buildOrderMessage(items, total, customer);
+    const orderId = `CMD-${crypto.randomUUID()}`;
+    const message = buildOrderMessage(items, total, customer, orderId);
     const link = buildWhatsAppLink(message);
 
     window.location.href = link;
