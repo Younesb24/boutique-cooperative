@@ -1,32 +1,68 @@
 "use client";
+
 import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
+import styles from "./CatalogueList.module.css";
 
-// Noms affichés des catégories (une catégorie inconnue s'affiche avec une majuscule)
 const CATEGORY_LABELS = {
   huile: "Huile d'olive",
   artisanat: "Artisanat",
 };
 
 function label(category) {
-  return CATEGORY_LABELS[category] ?? category.charAt(0).toUpperCase() + category.slice(1);
+  return (
+    CATEGORY_LABELS[category] ??
+    category.charAt(0).toUpperCase() + category.slice(1)
+  );
 }
 
-// COOP-16 — Client : filtrer les produits par catégorie
+function normalize(text) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 export default function CatalogueList({ products }) {
   const [category, setCategory] = useState("tous");
+  const [search, setSearch] = useState("");
 
-  // Les catégories viennent des produits eux-mêmes : une nouvelle catégorie
-  // ajoutée dans la Google Sheet (COOP-19) apparaît automatiquement.
-  const categories = [...new Set(products.map((p) => p.category).filter(Boolean))];
+  const categories = [
+    ...new Set(products.map((product) => product.category).filter(Boolean)),
+  ];
 
-  let visible = category === "tous" ? products : products.filter((p) => p.category === category);
+  // COOP-16 — Filtrer par catégorie.
+  const categoryProducts =
+    category === "tous"
+      ? products
+      : products.filter((product) => product.category === category);
 
-  // COOP-17 (recherche par nom) : filtrer `visible` ici avec le texte saisi.
+  // COOP-17 — Rechercher par nom.
+  const query = normalize(search.trim());
+
+  const visible = categoryProducts.filter((product) =>
+    normalize(product.name).includes(query)
+  );
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filtrer par catégorie">
+      <div className={styles.searchContainer}>
+        <input
+          className={styles.searchInput}
+          id="product-search"
+          type="search"
+          aria-label="Rechercher un produit"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Rechercher…"
+        />
+      </div>
+
+      <div
+        className="filters"
+        role="group"
+        aria-label="Filtrer par catégorie"
+      >
         <button
           type="button"
           className={category === "tous" ? "chip active" : "chip"}
@@ -35,25 +71,32 @@ export default function CatalogueList({ products }) {
         >
           Tous
         </button>
-        {categories.map((c) => (
+
+        {categories.map((currentCategory) => (
           <button
-            key={c}
+            key={currentCategory}
             type="button"
-            className={category === c ? "chip active" : "chip"}
-            aria-pressed={category === c}
-            onClick={() => setCategory(c)}
+            className={
+              category === currentCategory ? "chip active" : "chip"
+            }
+            aria-pressed={category === currentCategory}
+            onClick={() => setCategory(currentCategory)}
           >
-            {label(c)}
+            {label(currentCategory)}
           </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
-        <p>Aucun produit dans cette catégorie pour le moment.</p>
+        <p role="status">
+          {query
+            ? "Aucun produit ne correspond à votre recherche dans cette catégorie."
+            : "Aucun produit dans cette catégorie pour le moment."}
+        </p>
       ) : (
         <div className="grid">
-          {visible.map((p) => (
-            <ProductCard key={p.id} product={p} />
+          {visible.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       )}
