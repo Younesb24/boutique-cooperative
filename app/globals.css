@@ -22,3 +22,6 @@ a { color: #2f6b3a; }
 .link-btn { background: none; border: 0; color: #b3261e; cursor: pointer; text-decoration: underline; }
 .cart-total { font-size: 1.2rem; text-align: right; }
 .back-link { display: inline-block; margin-bottom: 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.chip { background: #fff; border: 1px solid #2f6b3a; color: #2f6b3a; padding: 6px 14px; border-radius: 999px; font-size: 0.95rem; cursor: pointer; }
+.chip.active { background: #2f6b3a; color: #fff; }
