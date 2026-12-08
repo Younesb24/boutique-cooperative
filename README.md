@@ -50,6 +50,17 @@ Jira relie GitHub à un ticket **uniquement** grâce à sa clé `COOP-XX`.
 5. Jamais de push direct sur `main` : la branche est protégée
 6. Chaque PR a une preview Vercel : Maroua la teste avant le merge
 
+## Gérer les produits (gérant, sans code) — COOP-19
+Les produits viennent d'une **Google Sheet** publiée en CSV. Le site la relit toutes les 60 secondes.
+
+1. Créer une Google Sheet et importer `docs/modele-google-sheet-produits.csv` (Fichier → Importer).
+2. Colonnes : `id` (sans espace ni accent, ex. `miel-thym`), `name`, `price` (en DH), `category` (`huile`, `artisanat`…), `origin`, `weight`, `description`, `image` (lien d'une photo, un lien de partage Google Drive en accès « Tous les utilisateurs disposant du lien » marche aussi ; vide → « Photo à venir »), `stock` (`oui` ou `non`), `visible` (`oui` ou `non` : `non` masque le produit du catalogue).
+3. Fichier → Partager → **Publier sur le Web** → la feuille → format **CSV** → copier le lien.
+4. Dans Vercel : Settings → Environment Variables → `PRODUCTS_CSV_URL` = ce lien, puis Redeploy.
+5. **Accès protégé** : seul le gérant a le droit de **modifier** la Sheet (partage Google : personne d'autre en éditeur). Le lien publié en CSV est en lecture seule : un client ne peut rien changer.
+
+Sans `PRODUCTS_CSV_URL` (en local par exemple), le site utilise `data/products.json`.
+
 ## Mise en ligne
 Vercel est relié au repo : chaque merge sur `main` redéploie automatiquement le site de démo.
 Variable d'environnement définie dans Vercel : `NEXT_PUBLIC_WHATSAPP_NUMBER` (numéro qui reçoit les commandes de démo).

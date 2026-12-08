@@ -1,9 +1,14 @@
 import { notFound } from "next/navigation";
-import products from "@/data/products.json";
+import { getProducts, getProduct } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
 import Link from "next/link";
 
-export function generateStaticParams() {
+// COOP-19 : fiches générées à partir de la Google Sheet, relue toutes les 60 s.
+// Un produit ajouté plus tard dans la Sheet a aussi sa fiche (générée à la première visite).
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const products = await getProducts();
   return products.map((p) => ({ id: p.id }));
 }
 
@@ -11,7 +16,7 @@ export function generateStaticParams() {
 // US-3 — Client : ajouter un produit au panier avec une quantité
 export default async function ProductPage({ params }) {
   const { id } = await params;
-  const product = products.find((p) => p.id === id);
+  const product = await getProduct(id);
   if (!product) notFound();
 
   return (

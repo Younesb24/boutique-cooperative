@@ -1,0 +1,5 @@
+id,name,price,category,origin,weight,description,image,stock,visible
+huile-olive-1l,Huile d'olive extra vierge 1 L,90,huile,Oriental,1 L,Huile d'olive pressée à froid.,/images/huile-olive-1l.jpg,oui,oui
+huile-olive-5l,Huile d'olive extra vierge 5 L,400,huile,Oriental,5 L,Format familial.,/images/huile-olive-5l.jpg,oui,oui
+panier-osier,Panier en osier tressé,150,artisanat,Oriental,600 g,Tressé à la main par les artisanes de la coopérative.,/images/panier-osier.jpg,oui,oui
+tapis-laine,Petit tapis en laine,350,artisanat,Oriental,2 kg,"Laine naturelle, motifs traditionnels.",/images/tapis-laine.jpg,oui,oui
