@@ -1,5 +1,5 @@
 import { getProducts } from "@/lib/products";
-import ProductCard from "@/components/ProductCard";
+import CatalogueList from "@/components/CatalogueList";
 
 // COOP-19 : les produits viennent de la Google Sheet du gérant (relue toutes les 60 s)
 export const revalidate = 60;
@@ -10,11 +10,8 @@ export default async function CataloguePage() {
   return (
     <>
       <h1>Catalogue</h1>
-      <div className="grid">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </div>
+      {/* COOP-16 : filtre par catégorie (et COOP-17 : recherche) dans CatalogueList */}
+      <CatalogueList products={products} />
     </>
   );
 }
