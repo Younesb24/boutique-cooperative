@@ -26,7 +26,9 @@ const { items, total } = useCart();
       return;
     }
 
-    const orderId = `CMD-${crypto.randomUUID()}`;
+    const date = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+    const suffix = crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
+    const orderId = `CMD-${date}-${suffix}`;
     const message = buildOrderMessage(items, total, customer, orderId);
     const link = buildWhatsAppLink(message);
 
