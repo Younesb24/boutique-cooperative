@@ -1,4 +1,6 @@
+
 import Link from "next/link";
+import AddToCart from "@/components/AddToCart";
 
 export default function ProductCard({ product }) {
   return (
@@ -10,6 +12,12 @@ export default function ProductCard({ product }) {
       )}
       <h3>{product.name}</h3>
       <p><strong>{product.price} DH</strong></p>
+
+      {/* COOP-26 : ajout au panier directement depuis le catalogue */}
+      {product.inStock !== false && (
+        <AddToCart product={product} />
+      )}
+
       <Link href={`/produits/${product.id}`}>Voir le produit</Link>
     </div>
   );
