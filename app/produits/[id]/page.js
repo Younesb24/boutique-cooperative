@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import { getProducts, getProduct } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
@@ -34,6 +35,13 @@ export default async function ProductPage({ params }) {
         <li>Poids : {product.weight}</li>
       </ul>
       <p><strong>{product.price} DH</strong></p>
+
+      {/* COOP-20 : Disponibilité du produit */}
+      {product.inStock ? (
+        <p style={{ color: "green" }}>En stock</p>
+      ) : (
+        <p style={{ color: "red" }}>Rupture de stock</p>
+      )}
 
       <AddToCart product={product} />
     </>
