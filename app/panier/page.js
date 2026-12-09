@@ -4,12 +4,23 @@ import { useCart } from "@/context/CartContext";
 
 // COOP-13 : voir et modifier mon panier (quantités, suppression, total)
 export default function CartPage() {
-  const { items, updateQuantity, removeItem, total } = useCart();
+  const { items, updateQuantity, removeItem, total, loaded, notice, dismissNotice } = useCart();
+
+  // Évite d'afficher « panier vide » pendant la lecture du panier enregistré
+  if (!loaded) return <p>Chargement du panier…</p>;
+
+  const noticeBox = notice && (
+    <p role="status" className="todo" style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+      <span>{notice}</span>
+      <button type="button" className="link-btn" onClick={dismissNotice}>OK</button>
+    </p>
+  );
 
   if (items.length === 0) {
     return (
       <>
         <h1>Mon panier</h1>
+        {noticeBox}
         <p>Votre panier est vide.</p>
         <Link href="/">Découvrir le catalogue</Link>
       </>
@@ -19,6 +30,7 @@ export default function CartPage() {
   return (
     <>
       <h1>Mon panier</h1>
+      {noticeBox}
       <ul className="cart-list">
         {items.map((item) => (
           <li key={item.id} className="card cart-item">
