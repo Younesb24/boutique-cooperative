@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import ClientForm from "../../components/ClientForm";
 import { useCart } from "../../context/CartContext";
 import {
@@ -10,8 +10,10 @@ import {
 } from "../../lib/whatsapp";
 
 export default function OrderPage() {
-const { items, total } = useCart();
+  const { items, total, clearCart } = useCart();
   const [error, setError] = useState("");
+  // COOP-31 : une fois la commande préparée, on affiche la confirmation à la place du formulaire
+  const [sentOrder, setSentOrder] = useState(null);
 
   function handleOrder(customer) {
     setError("");
@@ -32,7 +34,37 @@ const { items, total } = useCart();
     const message = buildOrderMessage(items, total, customer, orderId);
     const link = buildWhatsAppLink(message);
 
-    window.location.href = link;
+    // COOP-31 : WhatsApp s'ouvre dans un nouvel onglet pour que le client voie ensuite
+    // la confirmation ici ; le panier est vidé dès le clic.
+    window.open(link, "_blank", "noopener,noreferrer");
+    clearCart();
+    setSentOrder({ orderId, link });
+  }
+
+  if (sentOrder) {
+    return (
+      <>
+        <h1>Commande préparée</h1>
+
+        <div role="status" className="card">
+          <p>
+            ✓ Votre commande <strong>{sentOrder.orderId}</strong> a été préparée et
+            votre panier est vide.
+          </p>
+          <p>
+            WhatsApp s'est ouvert avec le récapitulatif : envoyez le message à la
+            coopérative pour finaliser la commande. Rien ne part tant que vous n'avez
+            pas envoyé ce message.
+          </p>
+          <p>
+            <a className="btn" href={sentOrder.link} target="_blank" rel="noopener noreferrer">
+              Ouvrir WhatsApp à nouveau
+            </a>
+          </p>
+          <Link href="/">Retour au catalogue</Link>
+        </div>
+      </>
+    );
   }
 
   return (
