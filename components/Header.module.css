@@ -1,0 +1,35 @@
+.header {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.navigation a {
+  padding: 6px 0;
+}
+
+.navigation a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.navigation a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+@media (max-width: 480px) {
+  .navigation {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+}
