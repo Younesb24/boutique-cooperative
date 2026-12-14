@@ -1,9 +1,9 @@
-
 "use client";
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { buildPreOrderMessage, buildWhatsAppLink } from "@/lib/whatsapp";
+import { makeReference, recordOrder } from "@/lib/orders";
 
 // COOP-12 : choix de la quantité + bouton « Ajouter au panier »
 export default function AddToCart({ product }) {
@@ -24,7 +24,15 @@ export default function AddToCart({ product }) {
 
   // COOP-20 : préparer la demande de précommande
   function handlePreOrder() {
-    const message = buildPreOrderMessage(product);
+    // COOP-32 : la pré-commande a sa référence et est ajoutée à l'onglet « Commandes »
+    const reference = makeReference("PRE");
+    recordOrder({
+      reference,
+      type: "Pré-commande",
+      items: [{ name: product.name, quantity: 1 }],
+      total: product.price,
+    });
+    const message = buildPreOrderMessage(product, reference);
     const link = buildWhatsAppLink(message);
     window.open(link, "_blank", "noopener,noreferrer");
   }

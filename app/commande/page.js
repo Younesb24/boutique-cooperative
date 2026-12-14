@@ -8,6 +8,7 @@ import {
   buildOrderMessage,
   buildWhatsAppLink,
 } from "../../lib/whatsapp";
+import { makeReference, recordOrder } from "../../lib/orders";
 
 export default function OrderPage() {
   const { items, total, clearCart } = useCart();
@@ -28,11 +29,18 @@ export default function OrderPage() {
       return;
     }
 
-    const date = new Date().toISOString().slice(0, 10).replaceAll("-", "");
-    const suffix = crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
-    const orderId = `CMD-${date}-${suffix}`;
+    const orderId = makeReference("CMD");
     const message = buildOrderMessage(items, total, customer, orderId);
     const link = buildWhatsAppLink(message);
+
+    // COOP-32 : la commande est aussi ajoutée à l'onglet « Commandes » du gérant
+    recordOrder({
+      reference: orderId,
+      type: "Commande",
+      customer,
+      items: items.map(({ name, quantity }) => ({ name, quantity })),
+      total,
+    });
 
     // COOP-31 : WhatsApp s'ouvre dans un nouvel onglet pour que le client voie ensuite
     // la confirmation ici ; le panier est vidé dès le clic.
