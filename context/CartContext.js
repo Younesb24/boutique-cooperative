@@ -122,9 +122,14 @@ export function CartProvider({ children }) {
     setItems((prev) => prev.filter((i) => i.id !== id));
   }
 
-  // Utilisé par COOP-15 une fois la commande envoyée
+  // COOP-31 : vider le panier une fois la commande envoyée
   function clearCart() {
     setItems([]);
+    // On vide aussi le stockage tout de suite : la page peut être quittée
+    // avant que l'enregistrement automatique (COOP-18) ait eu lieu.
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {}
   }
 
   function dismissNotice() {
