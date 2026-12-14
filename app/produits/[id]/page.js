@@ -1,49 +1,78 @@
-
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
-import Link from "next/link";
+import styles from "./page.module.css";
 
-// COOP-19 : fiches générées à partir de la Google Sheet, relue toutes les 60 s.
-// Un produit ajouté plus tard dans la Sheet a aussi sa fiche (générée à la première visite).
+// COOP-19 : actualisation des produits toutes les 60 secondes.
 export const revalidate = 60;
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.map((p) => ({ id: p.id }));
+
+  return products.map((product) => ({ id: product.id }));
 }
 
-// US-2 — Client : ouvrir la fiche d'un produit (description, origine, poids)
-// US-3 — Client : ajouter un produit au panier avec une quantité
 export default async function ProductPage({ params }) {
   const { id } = await params;
   const product = await getProduct(id);
+
   if (!product) notFound();
 
   return (
     <>
-      <Link href="/" className="back-link">← Retour au catalogue</Link>
-      <h1>{product.name}</h1>
-      {product.image ? (
-        <img src={product.image} alt={product.name} className="thumb" />
-      ) : (
-        <div className="thumb placeholder">Photo à venir</div>
-      )}
-      <p>{product.description}</p>
-      <ul>
-        <li>Origine : {product.origin}</li>
-        <li>Poids : {product.weight}</li>
-      </ul>
-      <p><strong>{product.price} DH</strong></p>
+      <Link href="/" className="back-link">
+        ← Retour au catalogue
+      </Link>
 
-      {/* COOP-20 : Disponibilité du produit */}
-      {product.inStock ? (
-        <p style={{ color: "green" }}>En stock</p>
-      ) : (
-        <p style={{ color: "red" }}>Rupture de stock</p>
-      )}
+      <article className={styles.product}>
+        <div className={styles.imageContainer}>
+          {product.image ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              className={styles.image}
+            />
+          ) : (
+            <div className={styles.placeholder}>
+              Photo à venir
+            </div>
+          )}
+        </div>
 
-      <AddToCart product={product} />
+        <div className={styles.details}>
+          <h1 className={styles.title}>{product.name}</h1>
+
+          <p className={styles.price}>
+            <strong>{product.price} DH</strong>
+          </p>
+
+          <p
+            className={
+              product.inStock ? styles.inStock : styles.outOfStock
+            }
+          >
+            {product.inStock ? "En stock" : "Rupture de stock"}
+          </p>
+
+          <AddToCart product={product} />
+
+          <div className={styles.description}>
+            <h2>À propos de ce produit</h2>
+
+            <p>{product.description}</p>
+
+            <ul className={styles.attributes}>
+              <li>
+                <strong>Origine :</strong> {product.origin}
+              </li>
+              <li>
+                <strong>Poids :</strong> {product.weight}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
     </>
   );
 }
