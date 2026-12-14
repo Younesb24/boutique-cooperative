@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import ClientForm from "@/components/ClientForm";
 import { useCart } from "@/context/CartContext";
 import { buildPreOrderMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import { makeReference, recordOrder } from "@/lib/orders";
@@ -10,6 +11,9 @@ export default function AddToCart({ product }) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  // COOP-32 : formulaire de pré-commande, puis confirmation
+  const [showPreOrderForm, setShowPreOrderForm] = useState(false);
+  const [preOrder, setPreOrder] = useState(null);
 
   // COOP-20 : vérifier la disponibilité du produit
   const isOutOfStock = product.inStock === false;
@@ -22,19 +26,20 @@ export default function AddToCart({ product }) {
     setAdded(true);
   }
 
-  // COOP-20 : préparer la demande de précommande
-  function handlePreOrder() {
-    // COOP-32 : la pré-commande a sa référence et est ajoutée à l'onglet « Commandes »
+  // COOP-20 + COOP-32 : la pré-commande part seulement après le formulaire client
+  function handlePreOrder(customer) {
     const reference = makeReference("PRE");
     recordOrder({
       reference,
       type: "Pré-commande",
+      customer,
       items: [{ name: product.name, quantity: 1 }],
       total: product.price,
     });
-    const message = buildPreOrderMessage(product, reference);
-    const link = buildWhatsAppLink(message);
+    const link = buildWhatsAppLink(buildPreOrderMessage(product, reference, customer));
     window.open(link, "_blank", "noopener,noreferrer");
+    setShowPreOrderForm(false);
+    setPreOrder({ reference, link });
   }
 
   return (
@@ -86,15 +91,43 @@ export default function AddToCart({ product }) {
       </div>
 
       {/* COOP-20 : proposer une précommande en cas de rupture */}
-      {isOutOfStock && (
+      {isOutOfStock && !showPreOrderForm && !preOrder && (
         <button
           type="button"
           className="btn"
-          onClick={handlePreOrder}
+          onClick={() => setShowPreOrderForm(true)}
           style={{ width: "100%" }}
         >
           Précommander sur WhatsApp
         </button>
+      )}
+
+      {/* COOP-32 : le client donne ses coordonnées avant d'envoyer la pré-commande */}
+      {isOutOfStock && showPreOrderForm && (
+        <ClientForm
+          title="Pré-commande"
+          submitLabel="Envoyer la pré-commande sur WhatsApp"
+          onValid={handlePreOrder}
+        />
+      )}
+
+      {/* COOP-32 : confirmation, le client reste sur la boutique */}
+      {preOrder && (
+        <div role="status" className="card">
+          <p>
+            ✓ Votre pré-commande <strong>{preOrder.reference}</strong> a été préparée.
+          </p>
+          <p>
+            Envoyez le message WhatsApp à la coopérative : elle vous contactera dès
+            que le produit sera disponible.
+          </p>
+          <p>
+            <a className="btn" href={preOrder.link} target="_blank" rel="noopener noreferrer">
+              Ouvrir WhatsApp à nouveau
+            </a>
+          </p>
+          <Link href="/">Retour au catalogue</Link>
+        </div>
       )}
 
       {added && !isOutOfStock && (
