@@ -12,7 +12,7 @@ export default function Header() {
       <Link href="/">Coopérative de l'Oriental</Link>
 
       <nav className={styles.navigation} aria-label="Navigation principale">
-        <Link href="/a-propos">À propos de nous</Link>
+        <Link href="/#a-propos">À propos de nous</Link>
         <Link href="/panier">Panier ({count})</Link>
       </nav>
     </header>
