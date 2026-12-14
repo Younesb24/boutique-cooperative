@@ -1,9 +1,7 @@
-
 "use client";
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
-import { buildPreOrderMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 
 // COOP-12 : choix de la quantité + bouton « Ajouter au panier »
 export default function AddToCart({ product }) {
@@ -20,13 +18,6 @@ export default function AddToCart({ product }) {
 
     addItem(product, quantity);
     setAdded(true);
-  }
-
-  // COOP-20 : préparer la demande de précommande
-  function handlePreOrder() {
-    const message = buildPreOrderMessage(product);
-    const link = buildWhatsAppLink(message);
-    window.open(link, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -77,16 +68,16 @@ export default function AddToCart({ product }) {
         </button>
       </div>
 
-      {/* COOP-20 : proposer une précommande en cas de rupture */}
+      {/* COOP-20 : proposer une précommande en cas de rupture
+          COOP-32 : elle passe par sa propre page, comme la commande */}
       {isOutOfStock && (
-        <button
-          type="button"
+        <Link
+          href={`/precommande/${product.id}`}
           className="btn"
-          onClick={handlePreOrder}
-          style={{ width: "100%" }}
+          style={{ width: "100%", boxSizing: "border-box", textAlign: "center" }}
         >
           Précommander sur WhatsApp
-        </button>
+        </Link>
       )}
 
       {added && !isOutOfStock && (
