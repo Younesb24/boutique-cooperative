@@ -19,6 +19,21 @@ function label(category) {
   );
 }
 
+// COOP-37 : choix de tri. « Nouveautés » = derniers produits ajoutés dans la Sheet en premier.
+const SORTS = {
+  defaut: "Par défaut",
+  "prix-asc": "Prix croissant",
+  "prix-desc": "Prix décroissant",
+  nouveautes: "Nouveautés",
+};
+
+function sortProducts(list, sort) {
+  if (sort === "prix-asc") return [...list].sort((a, b) => a.price - b.price);
+  if (sort === "prix-desc") return [...list].sort((a, b) => b.price - a.price);
+  if (sort === "nouveautes") return [...list].reverse();
+  return list;
+}
+
 function normalize(text) {
   return text
     .normalize("NFD")
@@ -29,6 +44,7 @@ function normalize(text) {
 export default function CatalogueList({ products }) {
   const [category, setCategory] = useState("tous");
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("defaut");
 
   const categories = [
     ...new Set(products.map((product) => product.category).filter(Boolean)),
@@ -43,9 +59,12 @@ export default function CatalogueList({ products }) {
   // COOP-17 — Rechercher par nom.
   const query = normalize(search.trim());
 
-  const visible = categoryProducts.filter((product) =>
+  const found = categoryProducts.filter((product) =>
     normalize(product.name).includes(query)
   );
+
+  // COOP-37 — Trier (s'applique après le filtre et la recherche).
+  const visible = sortProducts(found, sort);
 
   return (
     <>
@@ -88,6 +107,22 @@ export default function CatalogueList({ products }) {
             {label(currentCategory)}
           </button>
         ))}
+      </div>
+
+      <div className={styles.sortContainer}>
+        <label htmlFor="product-sort">Trier par</label>
+        <select
+          id="product-sort"
+          className={styles.sortSelect}
+          value={sort}
+          onChange={(event) => setSort(event.target.value)}
+        >
+          {Object.entries(SORTS).map(([value, text]) => (
+            <option key={value} value={value}>
+              {text}
+            </option>
+          ))}
+        </select>
       </div>
 
       {visible.length === 0 ? (

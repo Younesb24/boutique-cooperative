@@ -26,3 +26,27 @@
   border-color: #2d6636;
   box-shadow: 0 0 0 3px rgba(45, 102, 54, 0.1);
 }
+/* COOP-37 : tri des produits */
+.sortContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: #263328;
+}
+
+.sortSelect {
+  padding: 8px 12px;
+  border: 1px solid #dce5dc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #263328;
+  font: inherit;
+}
+
+.sortSelect:focus {
+  outline: none;
+  border-color: #2d6636;
+  box-shadow: 0 0 0 3px rgba(45, 102, 54, 0.1);
+}
