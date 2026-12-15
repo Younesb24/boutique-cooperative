@@ -4,8 +4,11 @@ import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import styles from "./CatalogueList.module.css";
 
+// Nom affiché pour chaque valeur de la colonne « category » de la Sheet
 const CATEGORY_LABELS = {
-  huile: "Huile d'olive",
+  huile: "Huiles",
+  miel: "Miel",
+  epices: "Épices",
   artisanat: "Artisanat",
 };
 

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProducts, getProduct } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
+import SimilarProducts from "@/components/SimilarProducts";
 import styles from "./page.module.css";
 
 // COOP-19 : actualisation des produits toutes les 60 secondes.
@@ -16,6 +17,7 @@ export async function generateStaticParams() {
 export default async function ProductPage({ params }) {
   const { id } = await params;
   const product = await getProduct(id);
+  const products = await getProducts();
 
   if (!product) notFound();
 
@@ -73,6 +75,9 @@ export default async function ProductPage({ params }) {
           </div>
         </div>
       </article>
+
+      {/* COOP-33 : autres produits de la même catégorie */}
+      <SimilarProducts product={product} products={products} />
     </>
   );
 }
