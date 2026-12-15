@@ -80,49 +80,54 @@ export default function CatalogueList({ products }) {
         />
       </div>
 
-      <div
-        className="filters"
-        role="group"
-        aria-label="Filtrer par catégorie"
-      >
-        <button
-          type="button"
-          className={category === "tous" ? "chip active" : "chip"}
-          aria-pressed={category === "tous"}
-          onClick={() => setCategory("tous")}
+      {/* COOP-16 filtres + COOP-37 tri, sur la même ligne */}
+      <div className={styles.toolbar}>
+        <div
+          className="filters"
+          role="group"
+          aria-label="Filtrer par catégorie"
         >
-          Tous
-        </button>
-
-        {categories.map((currentCategory) => (
           <button
-            key={currentCategory}
             type="button"
-            className={
-              category === currentCategory ? "chip active" : "chip"
-            }
-            aria-pressed={category === currentCategory}
-            onClick={() => setCategory(currentCategory)}
+            className={category === "tous" ? "chip active" : "chip"}
+            aria-pressed={category === "tous"}
+            onClick={() => setCategory("tous")}
           >
-            {label(currentCategory)}
+            Tous
           </button>
-        ))}
-      </div>
 
-      <div className={styles.sortContainer}>
-        <label htmlFor="product-sort">Trier par</label>
-        <select
-          id="product-sort"
-          className={styles.sortSelect}
-          value={sort}
-          onChange={(event) => setSort(event.target.value)}
-        >
-          {Object.entries(SORTS).map(([value, text]) => (
-            <option key={value} value={value}>
-              {text}
-            </option>
+          {categories.map((currentCategory) => (
+            <button
+              key={currentCategory}
+              type="button"
+              className={
+                category === currentCategory ? "chip active" : "chip"
+              }
+              aria-pressed={category === currentCategory}
+              onClick={() => setCategory(currentCategory)}
+            >
+              {label(currentCategory)}
+            </button>
           ))}
-        </select>
+        </div>
+
+        <div className={styles.sort}>
+          <label htmlFor="product-sort" className={styles.sortLabel}>
+            Trier par
+          </label>
+          <select
+            id="product-sort"
+            className={styles.sortSelect}
+            value={sort}
+            onChange={(event) => setSort(event.target.value)}
+          >
+            {Object.entries(SORTS).map(([value, text]) => (
+              <option key={value} value={value}>
+                {text}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {visible.length === 0 ? (
