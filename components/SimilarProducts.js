@@ -13,7 +13,7 @@ export default function SimilarProducts({ product, products }) {
 
   return (
     <section aria-labelledby="similar-title" style={{ marginTop: 48 }}>
-      <h2 id="similar-title">Dans la même catégorie</h2>
+      <h2 id="similar-title">Vous aimerez aussi</h2>
       <div className="grid">
         {similar.map((p) => (
           <ProductCard key={p.id} product={p} />
