@@ -25,3 +25,16 @@ a { color: #2f6b3a; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
 .chip { background: #fff; border: 1px solid #2f6b3a; color: #2f6b3a; padding: 6px 14px; border-radius: 999px; font-size: 0.95rem; cursor: pointer; }
 .chip.active { background: #2f6b3a; color: #fff; }
+html {
+  scroll-behavior: smooth;
+}
+
+#a-propos {
+  scroll-margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
