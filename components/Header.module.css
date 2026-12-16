@@ -1,35 +1,315 @@
-.header {
-  flex-wrap: wrap;
-  gap: 16px;
+
+/* COOP-22 : Header full-width, sticky et compact */
+
+.header.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: 100%;
+  min-height: 107px;
+  margin: 0;
+  padding: 0 28px 0 20px;
+
+  background: #526344;
+  border: 1px solid #dec6a5;
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(52, 69, 44, 0.10);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 24px;
 }
+
+/* Identité visuelle */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.logoImage {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.brand:hover .logoImage {
+  transform: scale(1.03);
+}
+
+/* Séparateur décoratif marocain */
+
+.brandDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 80px;
+  color: #dec6a5;
+}
+
+.brandDivider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Nom de la coopérative */
+
+.brand .brandName {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  color: #efe1cb;
+}
+
+/* Navigation principale */
 
 .navigation {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  flex-wrap: nowrap;
+  gap: 24px;
+  flex-shrink: 0;
 }
 
-.navigation a {
-  padding: 6px 0;
+.header .navigation a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+
+  color: #efe1cb;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.navigation a:hover {
+.navigation .aboutLink {
+  white-space: nowrap;
+}
+
+.header .navigation a:hover {
+  color: #ffffff;
+}
+
+.navigation .aboutLink:hover {
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
 }
 
-.navigation a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 5px;
-  border-radius: 2px;
+/* Séparateur vertical simple */
+
+.navDivider {
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: rgba(222, 198, 165, 0.65);
+  flex-shrink: 0;
 }
 
-@media (max-width: 480px) {
+/* Icône du panier */
+
+.cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.cart svg {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.2s ease;
+}
+
+.cart:hover svg {
+  transform: scale(1.06);
+}
+
+/* Compteur dynamique */
+
+.cartCount {
+  position: absolute;
+  top: 0;
+  right: -3px;
+
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #efe1cb;
+  color: #34452c;
+
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 50px;
+}
+
+/* Accessibilité */
+
+.navigation a:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid #efe1cb;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* COOP-34 : préserver la navigation À propos */
+
+.header ~ main :global(#a-propos) {
+  scroll-margin-top: 135px;
+}
+
+/* Responsive : tablette */
+
+@media (max-width: 900px) {
+  .header.header {
+    min-height: 96px;
+    padding: 4px 18px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .logoImage {
+    width: 85px;
+    height: 85px;
+  }
+
+  .brandDivider {
+    width: 20px;
+    height: 65px;
+  }
+
+  .brand .brandName {
+    font-size: 23px;
+  }
+
+  .navigation {
+    gap: 16px;
+  }
+
+  .header .navigation a {
+    font-size: 14px;
+  }
+
+  .navDivider {
+    height: 36px;
+  }
+}
+
+/* Responsive : téléphone */
+
+@media (max-width: 650px) {
+  .header.header {
+    width: 100%;
+    margin: 0;
+    padding: 8px 14px;
+    min-height: 85px;
+    border-radius: 14px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .logoImage {
+    width: 72px;
+    height: 72px;
+  }
+
+  .brandDivider {
+    width: 16px;
+    height: 54px;
+  }
+
+  .brand .brandName {
+    font-size: 19px;
+  }
+
   .navigation {
     width: 100%;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 0.9rem;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .header .navigation a {
+    font-size: 13px;
+  }
+
+  .navDivider {
+    height: 28px;
+  }
+
+  .cart svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .cartCount {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .header ~ main :global(#a-propos) {
+    scroll-margin-top: 160px;
+  }
+}
+
+/* Très petits écrans */
+
+@media (max-width: 380px) {
+  .brand .brandName {
+    font-size: 17px;
+  }
+
+  .logoImage {
+    width: 64px;
+    height: 64px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+}
+
+/* Réduction des animations */
+
+@media (prefers-reduced-motion: reduce) {
+  .logoImage,
+  .cart svg,
+  .navigation a {
+    transition: none;
+  }
+
+  .brand:hover .logoImage,
+  .cart:hover svg {
+    transform: none;
   }
 }
