@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import styles from "./CatalogueList.module.css";
 
-// Nom affiché pour chaque valeur de la colonne « category » de la Sheet
+// Nom affiché pour chaque catégorie de la Sheet
 const CATEGORY_LABELS = {
   huile: "Huiles",
   miel: "Miel",
@@ -19,7 +20,7 @@ function label(category) {
   );
 }
 
-// COOP-37 : choix de tri. « Nouveautés » = derniers produits ajoutés dans la Sheet en premier.
+// COOP-37 : choix de tri
 const SORTS = {
   defaut: "Par défaut",
   "prix-asc": "Prix croissant",
@@ -50,38 +51,28 @@ export default function CatalogueList({ products }) {
     ...new Set(products.map((product) => product.category).filter(Boolean)),
   ];
 
-  // COOP-16 — Filtrer par catégorie.
+  // COOP-16 : filtrer par catégorie
   const categoryProducts =
     category === "tous"
       ? products
       : products.filter((product) => product.category === category);
 
-  // COOP-17 — Rechercher par nom.
+  // COOP-17 : rechercher par nom
   const query = normalize(search.trim());
 
   const found = categoryProducts.filter((product) =>
     normalize(product.name).includes(query)
   );
 
-  // COOP-37 — Trier (s'applique après le filtre et la recherche).
+  // COOP-37 : appliquer le tri
   const visible = sortProducts(found, sort);
 
   return (
     <>
-      <div className={styles.searchContainer}>
-        <input
-          className={styles.searchInput}
-          id="product-search"
-          type="search"
-          aria-label="Rechercher un produit"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Rechercher…"
-        />
-      </div>
-
-      {/* COOP-16 filtres + COOP-37 tri, sur la même ligne */}
+      {/* Barre du catalogue : catégories, recherche et tri */}
       <div className={styles.toolbar}>
+
+        {/* Catégories à gauche */}
         <div
           className="filters"
           role="group"
@@ -111,10 +102,25 @@ export default function CatalogueList({ products }) {
           ))}
         </div>
 
+        {/* Recherche au milieu */}
+        <div className={styles.searchContainer}>
+          <input
+            className={styles.searchInput}
+            id="product-search"
+            type="search"
+            aria-label="Rechercher un produit"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Rechercher…"
+          />
+        </div>
+
+        {/* Tri à droite */}
         <div className={styles.sort}>
           <label htmlFor="product-sort" className={styles.sortLabel}>
             Trier par
           </label>
+
           <select
             id="product-sort"
             className={styles.sortSelect}

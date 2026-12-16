@@ -8,8 +8,8 @@ export const metadata = {
   description: "Huile d'olive et artisanat, commande sur WhatsApp",
   icons: {
     icon: {
-      url: "/images/logo-cooperative-v2.webp",
-      type: "image/webp",
+      url: "/logo-oriental.svg",
+      type: "image/svg+xml",
     },
   },
 };

@@ -1,315 +1,370 @@
 
-/* COOP-22 : Header full-width, sticky et compact */
+/* COOP-22 : Header responsive */
 
-.header.header {
+.header {
   position: sticky;
   top: 0;
   z-index: 100;
-
   width: 100%;
-  min-height: 107px;
   margin: 0;
-  padding: 0 28px 0 20px;
+}
 
-  background: #526344;
-  border: 1px solid #dec6a5;
-  border-radius: 20px;
-  box-shadow: 0 4px 14px rgba(52, 69, 44, 0.10);
+/* Structure principale */
 
-  display: flex;
+.bar {
+  --logo-size: 40px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 24px;
-}
 
-/* Identité visuelle */
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-decoration: none;
-  min-width: 0;
-}
-
-.logoImage {
-  width: 105px;
-  height: 105px;
-  object-fit: contain;
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.brand:hover .logoImage {
-  transform: scale(1.03);
-}
-
-/* Séparateur décoratif marocain */
-
-.brandDivider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  width: 24px;
-  height: 80px;
-  color: #dec6a5;
-}
-
-.brandDivider svg {
-  display: block;
+  box-sizing: border-box;
   width: 100%;
-  height: 100%;
+  height: 56px;
+  padding: 0 16px;
+
+  background: #2D6546;
 }
 
-/* Nom de la coopérative */
+/* Positionnement des éléments */
 
-.brand .brandName {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: 0.2px;
-  line-height: 1.2;
-  color: #efe1cb;
+.start {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.bar .center {
+  display: none;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+.end {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.bar .brand {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+/* Logo et boutons */
+
+.brand,
+.iconButton {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  box-sizing: border-box;
+
+  color: #FED42A;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brand .logoImage {
+  display: block;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+  object-position: center;
+}
+
+.iconButton svg {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 /* Navigation principale */
 
-.navigation {
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 24px;
-  flex-shrink: 0;
-}
+.navLink,
+.pendingLink {
+  position: relative;
 
-.header .navigation a {
   display: flex;
   align-items: center;
+
   min-height: 44px;
-  padding: 8px 0;
+  padding: 0;
 
-  color: #efe1cb;
-  font-size: 16px;
+  color: #FBF8F1;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.4;
+
+  text-decoration: none;
+  white-space: nowrap;
+
   transition: color 0.2s ease;
 }
 
-.navigation .aboutLink {
-  white-space: nowrap;
+.navLink:hover {
+  color: #FED42A;
 }
 
-.header .navigation a:hover {
-  color: #ffffff;
+.activeLink::after {
+  content: "";
+  position: absolute;
+
+  bottom: 5px;
+  left: 0;
+  right: 0;
+
+  height: 2px;
+  border-radius: 2px;
+  background: #FED42A;
 }
 
-.navigation .aboutLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+.pendingLink {
+  cursor: default;
+  opacity: 0.7;
 }
 
-/* Séparateur vertical simple */
-
-.navDivider {
-  display: block;
-  width: 1px;
-  height: 44px;
-  background: rgba(222, 198, 165, 0.65);
-  flex-shrink: 0;
-}
-
-/* Icône du panier */
+/* Panier dynamique */
 
 .cart {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  flex-shrink: 0;
 }
-
-.cart svg {
-  width: 30px;
-  height: 30px;
-  transition: transform 0.2s ease;
-}
-
-.cart:hover svg {
-  transform: scale(1.06);
-}
-
-/* Compteur dynamique */
 
 .cartCount {
   position: absolute;
-  top: 0;
+  top: 1px;
   right: -3px;
-
-  min-width: 21px;
-  height: 21px;
-  padding: 0 5px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: #efe1cb;
-  color: #34452c;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
 
-  font-size: 11px;
+  border-radius: 999px;
+
+  background: #FED42A;
+  color: #203628;
+
+  font-size: 10px;
   font-weight: 700;
-  border-radius: 50px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Overlay du menu mobile */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+.overlayOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Panneau latéral mobile */
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(84vw, 320px);
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 0;
+
+  background: #FBF8F1;
+  color: #203628;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    transform 220ms ease,
+    visibility 220ms ease;
+}
+
+.drawerOpen {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* En-tête du panneau */
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 72px;
+  padding: 12px 20px;
+
+  border-bottom: 1px solid #E4DED3;
+}
+
+.drawerHeader h2 {
+  margin: 0;
+
+  color: #203628;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Bouton de fermeture */
+
+.closeButton {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #203628;
+
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: #EDE8DE;
+}
+
+/* Liens du menu mobile */
+
+.drawerNavigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 16px 20px;
+}
+
+.drawerNavigation .navLink,
+.drawerNavigation .pendingLink {
+  min-height: 52px;
+  padding: 12px 8px;
+
+  color: #203628;
+  font-size: 16px;
+  font-weight: 500;
+
+  white-space: normal;
+  border-bottom: 1px solid #E4DED3;
+}
+
+.drawerNavigation .navLink:hover {
+  color: #34764A;
+}
+
+.drawerNavigation .activeLink {
+  color: #2D6546;
+  font-weight: 600;
+}
+
+.drawerNavigation .activeLink::after {
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  right: auto;
+
+  width: 3px;
+  height: auto;
 }
 
 /* Accessibilité */
 
-.navigation a:focus-visible,
-.brand:focus-visible {
-  outline: 2px solid #efe1cb;
-  outline-offset: 4px;
+.brand:focus-visible,
+.iconButton:focus-visible,
+.center .navLink:focus-visible {
+  outline: 2px solid #FED42A;
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* COOP-34 : préserver la navigation À propos */
-
-.header ~ main :global(#a-propos) {
-  scroll-margin-top: 135px;
+.closeButton:focus-visible,
+.drawerNavigation .navLink:focus-visible {
+  outline: 2px solid #2D6546;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Responsive : tablette */
+/* Version desktop */
 
-@media (max-width: 900px) {
-  .header.header {
-    min-height: 96px;
-    padding: 4px 18px;
-    gap: 16px;
-    border-radius: 16px;
+@media (min-width: 768px) {
+  .bar {
+    --logo-size: 44px;
+
+    height: 58px;
+    padding: 0 32px;
   }
 
-  .brand {
-    gap: 12px;
+  .bar .start {
+    display: none;
   }
 
-  .logoImage {
-    width: 85px;
-    height: 85px;
+  .bar .center {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    white-space: nowrap;
   }
 
-  .brandDivider {
-    width: 20px;
-    height: 65px;
+  .bar .brand {
+    grid-column: 1;
+    justify-self: start;
   }
 
-  .brand .brandName {
-    font-size: 23px;
-  }
-
-  .navigation {
-    gap: 16px;
-  }
-
-  .header .navigation a {
-    font-size: 14px;
-  }
-
-  .navDivider {
-    height: 36px;
-  }
-}
-
-/* Responsive : téléphone */
-
-@media (max-width: 650px) {
-  .header.header {
-    width: 100%;
-    margin: 0;
-    padding: 8px 14px;
-    min-height: 85px;
-    border-radius: 14px;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
-  .brand {
-    gap: 8px;
-  }
-
-  .logoImage {
-    width: 72px;
-    height: 72px;
-  }
-
-  .brandDivider {
-    width: 16px;
-    height: 54px;
-  }
-
-  .brand .brandName {
-    font-size: 19px;
-  }
-
-  .navigation {
-    width: 100%;
-    justify-content: flex-end;
-    gap: 16px;
-  }
-
-  .header .navigation a {
-    font-size: 13px;
-  }
-
-  .navDivider {
-    height: 28px;
-  }
-
-  .cart svg {
-    width: 25px;
-    height: 25px;
-  }
-
-  .cartCount {
-    min-width: 18px;
-    height: 18px;
-    font-size: 10px;
-  }
-
-  .header ~ main :global(#a-propos) {
-    scroll-margin-top: 160px;
-  }
-}
-
-/* Très petits écrans */
-
-@media (max-width: 380px) {
-  .brand .brandName {
-    font-size: 17px;
-  }
-
-  .logoImage {
-    width: 64px;
-    height: 64px;
-  }
-
-  .brand {
-    gap: 6px;
+  .drawer,
+  .overlay {
+    display: none;
   }
 }
 
 /* Réduction des animations */
 
 @media (prefers-reduced-motion: reduce) {
-  .logoImage,
-  .cart svg,
-  .navigation a {
+  .navLink,
+  .overlay,
+  .drawer {
     transition: none;
-  }
-
-  .brand:hover .logoImage,
-  .cart:hover svg {
-    transform: none;
   }
 }

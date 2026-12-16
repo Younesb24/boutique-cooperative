@@ -12,7 +12,7 @@ export default async function CataloguePage() {
 
   return (
     <>
-      <h1>Catalogue</h1>
+      <h1 className={styles.srOnly}>Catalogue</h1>
 
       <CatalogueList products={products} />
 
