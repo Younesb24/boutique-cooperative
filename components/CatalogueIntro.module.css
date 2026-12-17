@@ -1,0 +1,108 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(38%, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  min-height: 115px;
+  border-bottom: 1px solid #E5DFD2;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: none;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #183F2C;
+  overflow-wrap: anywhere;
+}
+
+.title em {
+  display: block;
+  font-style: italic;
+  color: #2D6546;
+}
+
+/* Sur petit écran, l’offre reste accessible aux lecteurs d’écran. */
+.description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grove {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  /* Le papier de la gravure devient blanc avant de se fondre dans l’ivoire. */
+  filter: contrast(1.18);
+  mix-blend-mode: multiply;
+}
+
+@media (min-width: 768px) {
+  .intro {
+    grid-template-columns: minmax(0, max-content) minmax(20%, 1fr);
+    min-height: 235px;
+    column-gap: clamp(12px, 2vw, 32px);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 12px;
+    color: #937034;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .title {
+    font-size: clamp(3.375rem, 4vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .title em {
+    display: inline;
+  }
+
+  .description {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 12px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    color: #505E52;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .grove {
+    max-width: 520px;
+  }
+}

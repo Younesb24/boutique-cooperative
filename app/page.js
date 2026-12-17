@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getProducts } from "@/lib/products";
+import CatalogueIntro from "@/components/CatalogueIntro";
 import CatalogueList from "@/components/CatalogueList";
 import styles from "./page.module.css";
+import decor from "./Zellige.module.css";
 
 // COOP-19 : actualisation des produits toutes les 60 secondes.
 export const revalidate = 60;
@@ -12,11 +14,14 @@ export default async function CataloguePage() {
 
   return (
     <>
-      {/* COOP-22 : titre lu par les lecteurs d'écran ; COOP-29 le remplacera
-          par « Le terroir de l'Oriental » visible. */}
-      <h1 className={styles.srOnly}>Catalogue</h1>
-
-      <CatalogueList products={products} />
+      <div className={decor.catalogue} data-catalogue="">
+        <div className={decor.zellige} aria-hidden="true">
+          <span />
+          <span />
+        </div>
+        <CatalogueIntro />
+        <CatalogueList products={products} />
+      </div>
 
       {/* COOP-34 : aperçu de la coopérative sous le catalogue. */}
       <section
