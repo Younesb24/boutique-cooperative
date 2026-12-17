@@ -5,6 +5,12 @@ import { CartProvider } from "@/context/CartContext";
 export const metadata = {
   title: "Coopérative de l'Oriental",
   description: "Huile d'olive et artisanat, commande sur WhatsApp",
+  icons: {
+    icon: {
+      url: "/logo-oriental.svg",
+      type: "image/svg+xml",
+    },
+  },
 };
 
 export default function RootLayout({ children }) {

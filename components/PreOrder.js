@@ -53,7 +53,7 @@ export default function PreOrder({ product }) {
   return (
     <>
       <Link href={`/produits/${product.id}`} className="back-link">
-        ← Retour au produit
+        Retour au produit
       </Link>
       <h1>Pré-commande</h1>
 

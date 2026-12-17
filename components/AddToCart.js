@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import styles from "./AddToCart.module.css";
 
 // COOP-12 : choix de la quantité + bouton « Ajouter au panier »
-export default function AddToCart({ product }) {
+// variant="card" : version compacte des cartes du catalogue (COOP-22)
+export default function AddToCart({ product, variant }) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -18,6 +20,45 @@ export default function AddToCart({ product }) {
 
     addItem(product, quantity);
     setAdded(true);
+  }
+
+  // Carte : « ✓ Ajouté » s'affiche brièvement sur le bouton
+  useEffect(() => {
+    if (variant !== "card" || !added) return;
+    const timer = setTimeout(() => setAdded(false), 1600);
+    return () => clearTimeout(timer);
+  }, [added, variant]);
+
+  if (variant === "card") {
+    const change = (delta) => {
+      setQuantity((q) => Math.max(1, Math.min(99, q + delta)));
+      setAdded(false);
+    };
+
+    return (
+      <div className={styles.cardRow}>
+        <div className={styles.stepper} role="group" aria-label={`Quantité de ${product.name}`}>
+          <button type="button" onClick={() => change(-1)} disabled={quantity <= 1} aria-label="Retirer un">
+            −
+          </button>
+          <span aria-live="polite">{quantity}</span>
+          <button type="button" onClick={() => change(1)} disabled={quantity >= 99} aria-label="Ajouter un">
+            +
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className={`${styles.addButton} ${added ? styles.added : ""}`}
+          onClick={handleAdd}
+          aria-label={`Ajouter ${quantity} ${product.name} au panier`}
+        >
+          <span className={styles.plus} aria-hidden="true">+</span>
+          <span className={styles.labelLong}>{added ? "✓ Ajouté" : "Ajouter au panier"}</span>
+          <span className={styles.labelShort}>{added ? "✓ Ajouté" : "Ajouter"}</span>
+        </button>
+      </div>
+    );
   }
 
   return (
