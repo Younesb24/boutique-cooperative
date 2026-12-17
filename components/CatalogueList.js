@@ -34,6 +34,9 @@ function sortProducts(list, sort) {
   return list;
 }
 
+// COOP-41 : nombre de produits affichés d'un coup, puis « Voir plus »
+const PAGE_SIZE = 16;
+
 function normalize(text) {
   return text
     .normalize("NFD")
@@ -45,6 +48,7 @@ export default function CatalogueList({ products }) {
   const [category, setCategory] = useState("tous");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("defaut");
+  const [shown, setShown] = useState(PAGE_SIZE);
 
   const categories = [
     ...new Set(products.map((product) => product.category).filter(Boolean)),
@@ -75,7 +79,10 @@ export default function CatalogueList({ products }) {
           type="search"
           aria-label="Rechercher un produit"
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setShown(PAGE_SIZE);
+          }}
           placeholder="Rechercher…"
         />
       </div>
@@ -91,7 +98,10 @@ export default function CatalogueList({ products }) {
             type="button"
             className={category === "tous" ? "chip active" : "chip"}
             aria-pressed={category === "tous"}
-            onClick={() => setCategory("tous")}
+            onClick={() => {
+              setCategory("tous");
+              setShown(PAGE_SIZE);
+            }}
           >
             Tous
           </button>
@@ -104,7 +114,10 @@ export default function CatalogueList({ products }) {
                 category === currentCategory ? "chip active" : "chip"
               }
               aria-pressed={category === currentCategory}
-              onClick={() => setCategory(currentCategory)}
+              onClick={() => {
+                setCategory(currentCategory);
+                setShown(PAGE_SIZE);
+              }}
             >
               {label(currentCategory)}
             </button>
@@ -119,7 +132,10 @@ export default function CatalogueList({ products }) {
             id="product-sort"
             className={styles.sortSelect}
             value={sort}
-            onChange={(event) => setSort(event.target.value)}
+            onChange={(event) => {
+              setSort(event.target.value);
+              setShown(PAGE_SIZE);
+            }}
           >
             {Object.entries(SORTS).map(([value, text]) => (
               <option key={value} value={value}>
@@ -137,11 +153,36 @@ export default function CatalogueList({ products }) {
             : "Aucun produit dans cette catégorie pour le moment."}
         </p>
       ) : (
-        <div className="grid">
-          {visible.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <>
+          <div className="grid">
+            {visible.slice(0, shown).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          {/* COOP-41 : afficher les produits par lots de 16 */}
+          <div className={styles.more}>
+            <p className={styles.moreCount} role="status">
+              {Math.min(shown, visible.length)} produit
+              {Math.min(shown, visible.length) > 1 ? "s" : ""} affiché
+              {Math.min(shown, visible.length) > 1 ? "s" : ""} sur {visible.length}
+            </p>
+            {shown < visible.length && (
+              <>
+                <div className={styles.moreBar} aria-hidden="true">
+                  <span style={{ width: `${(shown / visible.length) * 100}%` }} />
+                </div>
+                <button
+                  type="button"
+                  className={styles.moreButton}
+                  onClick={() => setShown((n) => n + PAGE_SIZE)}
+                >
+                  Voir plus de produits
+                </button>
+              </>
+            )}
+          </div>
+        </>
       )}
     </>
   );
