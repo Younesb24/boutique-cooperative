@@ -12,7 +12,9 @@ export default async function CataloguePage() {
 
   return (
     <>
-      <h1>Catalogue</h1>
+      {/* COOP-22 : titre lu par les lecteurs d'écran ; COOP-29 le remplacera
+          par « Le terroir de l'Oriental » visible. */}
+      <h1 className={styles.srOnly}>Catalogue</h1>
 
       <CatalogueList products={products} />
 

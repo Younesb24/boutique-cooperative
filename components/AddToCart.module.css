@@ -1,0 +1,98 @@
+/* COOP-22 : ajout au panier compact sur les cartes du catalogue */
+.cardRow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 44px;
+  border: 1px solid #dcd6c8;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.stepper button {
+  width: 30px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #203628;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  color: #b9bfb7;
+  cursor: default;
+}
+
+.stepper span {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+  color: #203628;
+}
+
+.addButton {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #34764a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.addButton:hover {
+  background: #28633e;
+}
+
+.addButton.added {
+  background: #28633e;
+}
+
+.addButton:focus-visible,
+.stepper button:focus-visible {
+  outline: 2px solid #2d6546;
+  outline-offset: 2px;
+}
+
+.plus,
+.labelShort {
+  display: none;
+}
+
+/* Téléphone : ajout rapide d'une unité, sur toute la largeur */
+@media (max-width: 600px) {
+  .stepper {
+    display: none;
+  }
+
+  .addButton {
+    height: 40px;
+    font-size: 0.85rem;
+  }
+
+  .plus,
+  .labelShort {
+    display: inline;
+  }
+
+  .labelLong {
+    display: none;
+  }
+}

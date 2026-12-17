@@ -11,8 +11,8 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className={styles.page}>
-      <Link href="/" className={styles.back}>
-        ← Retour à la boutique
+      <Link href="/" className="back-link">
+        Retour à la boutique
       </Link>
 
       <section className={styles.hero}>

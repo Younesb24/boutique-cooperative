@@ -1,19 +1,55 @@
-.searchContainer {
-  width: 100%;
-  max-width: 440px;
-  margin: 24px auto;
+/* COOP-22 : barre du catalogue — catégories à gauche, recherche et tri à droite */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 8px 0 24px;
+}
+
+.toolbar :global(.filters) {
+  margin: 0;
+}
+
+.chips {
+  flex-wrap: wrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+/* Recherche */
+.search {
+  position: relative;
+  width: 260px;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #6b766c;
+  pointer-events: none;
 }
 
 .searchInput {
   display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 13px 18px;
-  border: 1px solid #dce5dc;
+  height: 42px;
+  padding: 0 16px 0 40px;
+  border: 1px solid #dcd6c8;
   border-radius: 999px;
   background: #ffffff;
-  color: #263328;
+  color: #203628;
   font: inherit;
+  font-size: 0.95rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -23,23 +59,11 @@
 
 .searchInput:focus {
   outline: none;
-  border-color: #2d6636;
-  box-shadow: 0 0 0 3px rgba(45, 102, 54, 0.1);
-}
-/* COOP-37 : filtres à gauche, tri à droite, même style de pastille */
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin: 8px 0 20px;
+  border-color: #2d6546;
+  box-shadow: 0 0 0 3px rgba(45, 101, 70, 0.12);
 }
 
-.toolbar :global(.filters) {
-  margin: 0;
-}
-
+/* Tri */
 .sort {
   display: inline-flex;
   align-items: center;
@@ -50,50 +74,110 @@
 .sortLabel {
   font-size: 0.9rem;
   color: #6b766c;
+  white-space: nowrap;
 }
 
 .sortSelect {
   appearance: none;
   -webkit-appearance: none;
+  height: 42px;
   min-width: 170px;
-  padding: 6px 38px 6px 16px;
-  border: 1px solid #2f6b3a;
+  padding: 0 40px 0 18px;
+  border: 1px solid #dcd6c8;
   border-radius: 999px;
   background-color: #ffffff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232f6b3a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23203628' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 12px 8px;
-  color: #2f6b3a;
+  color: #203628;
   font: inherit;
   font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .sortSelect:hover {
-  background-color: #f1f6f0;
+  border-color: #2d6546;
 }
 
 .sortSelect:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(47, 107, 58, 0.2);
+  border-color: #2d6546;
+  box-shadow: 0 0 0 3px rgba(45, 101, 70, 0.12);
 }
 
+/* Ordinateur moyen : la recherche passe sous les catégories si la place manque */
+@media (max-width: 1023px) {
+  .controls {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .search {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* Téléphone : recherche + tri sur une ligne, catégories défilables au doigt */
 @media (max-width: 600px) {
   .toolbar {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
+    min-width: 0;
   }
 
-  .sort {
-    justify-content: space-between;
+  .controls {
+    order: -1;
+    gap: 8px;
+  }
+
+  .sortLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .sortSelect {
-    flex: 1;
+    min-width: 0;
+    width: 124px;
+    padding: 0 30px 0 12px;
+    background-position: right 12px center;
+    font-size: 0.85rem;
+  }
+
+  .searchInput {
+    padding-left: 36px;
+    font-size: 0.9rem;
+  }
+
+  .searchIcon {
+    left: 12px;
+  }
+
+  .toolbar .chips {
+    box-sizing: border-box;
+    width: calc(100% + 32px);
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 4px;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chips :global(.chip) {
+    flex-shrink: 0;
   }
 }
 

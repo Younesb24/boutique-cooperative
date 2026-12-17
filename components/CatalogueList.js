@@ -72,25 +72,10 @@ export default function CatalogueList({ products }) {
 
   return (
     <>
-      <div className={styles.searchContainer}>
-        <input
-          className={styles.searchInput}
-          id="product-search"
-          type="search"
-          aria-label="Rechercher un produit"
-          value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-            setShown(PAGE_SIZE);
-          }}
-          placeholder="Rechercher…"
-        />
-      </div>
-
-      {/* COOP-16 filtres + COOP-37 tri, sur la même ligne */}
+      {/* COOP-22 : catégories à gauche, recherche et tri à droite, sur une ligne */}
       <div className={styles.toolbar}>
         <div
-          className="filters"
+          className={`filters ${styles.chips}`}
           role="group"
           aria-label="Filtrer par catégorie"
         >
@@ -124,25 +109,58 @@ export default function CatalogueList({ products }) {
           ))}
         </div>
 
-        <div className={styles.sort}>
-          <label htmlFor="product-sort" className={styles.sortLabel}>
-            Trier par
-          </label>
-          <select
-            id="product-sort"
-            className={styles.sortSelect}
-            value={sort}
-            onChange={(event) => {
-              setSort(event.target.value);
-              setShown(PAGE_SIZE);
-            }}
-          >
-            {Object.entries(SORTS).map(([value, text]) => (
-              <option key={value} value={value}>
-                {text}
-              </option>
-            ))}
-          </select>
+        <div className={styles.controls}>
+          {/* COOP-17 — Recherche */}
+          <div className={styles.search}>
+            <svg
+              className={styles.searchIcon}
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              className={styles.searchInput}
+              id="product-search"
+              type="search"
+              aria-label="Rechercher un produit"
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setShown(PAGE_SIZE);
+              }}
+              placeholder="Rechercher un produit"
+            />
+          </div>
+
+          {/* COOP-37 — Tri */}
+          <div className={styles.sort}>
+            <label htmlFor="product-sort" className={styles.sortLabel}>
+              Trier par
+            </label>
+            <select
+              id="product-sort"
+              className={styles.sortSelect}
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value);
+                setShown(PAGE_SIZE);
+              }}
+            >
+              {Object.entries(SORTS).map(([value, text]) => (
+                <option key={value} value={value}>
+                  {text}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 

@@ -24,7 +24,7 @@ export default async function ProductPage({ params }) {
   return (
     <>
       <Link href="/" className="back-link">
-        ← Retour au catalogue
+        Retour à la boutique
       </Link>
 
       <article className={styles.product}>
