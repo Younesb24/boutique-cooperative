@@ -40,6 +40,7 @@
 .addButton {
   display: inline-flex;
   flex: 1;
+  min-width: 0;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -74,6 +75,22 @@
 .plus,
 .labelShort {
   display: none;
+}
+
+/* Carte étroite (moins de 250 px d'actions) : libellé court « + Ajouter » */
+@container (max-width: 250px) {
+  .plus,
+  .labelShort {
+    display: inline;
+  }
+
+  .labelLong {
+    display: none;
+  }
+
+  .addButton {
+    padding: 0 8px;
+  }
 }
 
 /* Téléphone : ajout rapide d'une unité, sur toute la largeur */
