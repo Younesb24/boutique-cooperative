@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import styles from "./CatalogueList.module.css";
 
-// Nom affiché pour chaque catégorie de la Sheet
+// Nom affiché pour chaque valeur de la colonne « category » de la Sheet
 const CATEGORY_LABELS = {
   huile: "Huiles",
   miel: "Miel",
@@ -20,7 +19,7 @@ function label(category) {
   );
 }
 
-// COOP-37 : choix de tri
+// COOP-37 : choix de tri. « Nouveautés » = derniers produits ajoutés dans la Sheet en premier.
 const SORTS = {
   defaut: "Par défaut",
   "prix-asc": "Prix croissant",
@@ -35,6 +34,9 @@ function sortProducts(list, sort) {
   return list;
 }
 
+// COOP-41 : nombre de produits affichés d'un coup, puis « Voir plus »
+const PAGE_SIZE = 16;
+
 function normalize(text) {
   return text
     .normalize("NFD")
@@ -46,33 +48,47 @@ export default function CatalogueList({ products }) {
   const [category, setCategory] = useState("tous");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("defaut");
+  const [shown, setShown] = useState(PAGE_SIZE);
 
   const categories = [
     ...new Set(products.map((product) => product.category).filter(Boolean)),
   ];
 
-  // COOP-16 : filtrer par catégorie
+  // COOP-16 — Filtrer par catégorie.
   const categoryProducts =
     category === "tous"
       ? products
       : products.filter((product) => product.category === category);
 
-  // COOP-17 : rechercher par nom
+  // COOP-17 — Rechercher par nom.
   const query = normalize(search.trim());
 
   const found = categoryProducts.filter((product) =>
     normalize(product.name).includes(query)
   );
 
-  // COOP-37 : appliquer le tri
+  // COOP-37 — Trier (s'applique après le filtre et la recherche).
   const visible = sortProducts(found, sort);
 
   return (
     <>
-      {/* Barre du catalogue : catégories, recherche et tri */}
-      <div className={styles.toolbar}>
+      <div className={styles.searchContainer}>
+        <input
+          className={styles.searchInput}
+          id="product-search"
+          type="search"
+          aria-label="Rechercher un produit"
+          value={search}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setShown(PAGE_SIZE);
+          }}
+          placeholder="Rechercher…"
+        />
+      </div>
 
-        {/* Catégories à gauche */}
+      {/* COOP-16 filtres + COOP-37 tri, sur la même ligne */}
+      <div className={styles.toolbar}>
         <div
           className="filters"
           role="group"
@@ -82,7 +98,10 @@ export default function CatalogueList({ products }) {
             type="button"
             className={category === "tous" ? "chip active" : "chip"}
             aria-pressed={category === "tous"}
-            onClick={() => setCategory("tous")}
+            onClick={() => {
+              setCategory("tous");
+              setShown(PAGE_SIZE);
+            }}
           >
             Tous
           </button>
@@ -95,37 +114,28 @@ export default function CatalogueList({ products }) {
                 category === currentCategory ? "chip active" : "chip"
               }
               aria-pressed={category === currentCategory}
-              onClick={() => setCategory(currentCategory)}
+              onClick={() => {
+                setCategory(currentCategory);
+                setShown(PAGE_SIZE);
+              }}
             >
               {label(currentCategory)}
             </button>
           ))}
         </div>
 
-        {/* Recherche au milieu */}
-        <div className={styles.searchContainer}>
-          <input
-            className={styles.searchInput}
-            id="product-search"
-            type="search"
-            aria-label="Rechercher un produit"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Rechercher…"
-          />
-        </div>
-
-        {/* Tri à droite */}
         <div className={styles.sort}>
           <label htmlFor="product-sort" className={styles.sortLabel}>
             Trier par
           </label>
-
           <select
             id="product-sort"
             className={styles.sortSelect}
             value={sort}
-            onChange={(event) => setSort(event.target.value)}
+            onChange={(event) => {
+              setSort(event.target.value);
+              setShown(PAGE_SIZE);
+            }}
           >
             {Object.entries(SORTS).map(([value, text]) => (
               <option key={value} value={value}>
@@ -143,11 +153,36 @@ export default function CatalogueList({ products }) {
             : "Aucun produit dans cette catégorie pour le moment."}
         </p>
       ) : (
-        <div className="grid">
-          {visible.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <>
+          <div className="grid">
+            {visible.slice(0, shown).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          {/* COOP-41 : afficher les produits par lots de 16 */}
+          <div className={styles.more}>
+            <p className={styles.moreCount} role="status">
+              {Math.min(shown, visible.length)} produit
+              {Math.min(shown, visible.length) > 1 ? "s" : ""} affiché
+              {Math.min(shown, visible.length) > 1 ? "s" : ""} sur {visible.length}
+            </p>
+            {shown < visible.length && (
+              <>
+                <div className={styles.moreBar} aria-hidden="true">
+                  <span style={{ width: `${(shown / visible.length) * 100}%` }} />
+                </div>
+                <button
+                  type="button"
+                  className={styles.moreButton}
+                  onClick={() => setShown((n) => n + PAGE_SIZE)}
+                >
+                  Voir plus de produits
+                </button>
+              </>
+            )}
+          </div>
+        </>
       )}
     </>
   );

@@ -1,15 +1,13 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import styles from "./Header.module.css";
 
 const navigation = [
-  { label: "Nos meilleures ventes", href: null },
   { label: "Catalogue", href: "/" },
   { label: "À propos de nous", href: "/a-propos" },
 ];
@@ -17,132 +15,84 @@ const navigation = [
 export default function Header() {
   const { count } = useCart();
   const pathname = usePathname();
-
   const [menuOpen, setMenuOpen] = useState(false);
-
   const menuButtonRef = useRef(null);
-  const closeButtonRef = useRef(null);
-  const drawerRef = useRef(null);
-  const restoreFocusRef = useRef(true);
+  const brandRef = useRef(null);
+  const dialogRef = useRef(null);
 
   function openMenu() {
-    restoreFocusRef.current = true;
+    dialogRef.current.showModal();
     setMenuOpen(true);
   }
 
-  function closeMenu(restoreFocus = true) {
-    restoreFocusRef.current = restoreFocus;
-    setMenuOpen(false);
+  function closeMenu() {
+    dialogRef.current?.close();
   }
 
-  // Fermeture lors d'un changement de page.
-  useEffect(() => {
+  function onMenuClosed() {
     setMenuOpen(false);
+    // Le bouton du menu disparaît quand on passe au format ordinateur.
+    const target = menuButtonRef.current?.offsetWidth
+      ? menuButtonRef.current
+      : brandRef.current;
+    target?.focus({ preventScroll: true });
+  }
+
+  useEffect(() => {
+    if (dialogRef.current?.open) closeMenu();
   }, [pathname]);
 
-  // Gestion du clavier, du focus et du défilement.
   useEffect(() => {
     if (!menuOpen) return;
 
+    const desktop = window.matchMedia("(min-width: 768px)");
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    closeButtonRef.current?.focus();
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeMenu();
-      }
-
-      if (event.key === "Tab") {
-        const focusable = drawerRef.current?.querySelectorAll(
-          'a[href], button:not([disabled]), [tabindex="0"]'
-        );
-
-        if (!focusable?.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (
-          event.shiftKey &&
-          (document.activeElement === first ||
-            !drawerRef.current.contains(document.activeElement))
-        ) {
-          event.preventDefault();
-          last.focus();
-        } else if (
-          !event.shiftKey &&
-          (document.activeElement === last ||
-            !drawerRef.current.contains(document.activeElement))
-        ) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
+    function checkWidth() {
+      if (desktop.matches) closeMenu();
     }
 
-    const desktop = window.matchMedia("(min-width: 768px)");
-
-    function handleResize(event) {
-      if (event.matches) {
-        closeMenu(false);
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    desktop.addEventListener("change", handleResize);
+    desktop.addEventListener("change", checkWidth);
+    checkWidth();
 
     return () => {
+      desktop.removeEventListener("change", checkWidth);
       document.body.style.overflow = previousOverflow;
-
-      document.removeEventListener("keydown", handleKeyDown);
-      desktop.removeEventListener("change", handleResize);
-
-      if (restoreFocusRef.current) {
-        menuButtonRef.current?.focus();
-      }
     };
   }, [menuOpen]);
 
+  // Le dialogue natif isole la page et gère Échap. Tab reste dans le menu.
+  function keepFocus(event) {
+    if (event.key !== "Tab") return;
+    const controls = event.currentTarget.querySelectorAll("button, a[href]");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function renderNavigation(mobile = false) {
-    return navigation.map(({ label, href }) => {
-      // COOP-38 : destination à confirmer avec l'équipe.
-      if (!href) {
-        return (
-          <span
-            key={label}
-            className={styles.pendingLink}
-            aria-disabled="true"
-          >
-            {label}
-          </span>
-        );
-      }
-
-      const active = pathname === href;
-
-      return (
-        <Link
-          key={href}
-          href={href}
-          className={`${styles.navLink} ${
-            active ? styles.activeLink : ""
-          }`}
-          aria-current={active ? "page" : undefined}
-          onClick={mobile ? () => closeMenu(false) : undefined}
-        >
-          {label}
-        </Link>
-      );
-    });
+    return navigation.map(({ label, href }) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={pathname === href ? "page" : undefined}
+        onClick={mobile ? closeMenu : undefined}
+      >
+        {label}
+      </Link>
+    ));
   }
 
   return (
-    <header className={styles.header}>
-      <div className={styles.bar}>
-        {/* Menu hamburger : mobile uniquement */}
+    <header className={styles.siteHeader}>
+      <div className={`shopFrame ${styles.bar}`}>
         <button
           ref={menuButtonRef}
           type="button"
@@ -150,11 +100,10 @@ export default function Header() {
           aria-label="Ouvrir le menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
+          aria-haspopup="dialog"
           onClick={openMenu}
         >
           <svg
-            width="24"
-            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -162,59 +111,48 @@ export default function Header() {
             strokeLinecap="round"
             aria-hidden="true"
           >
-            <path d="M3 6h18M3 12h18M3 18h18" />
+            <path d="M2 5h20M2 12h20M2 19h20" />
           </svg>
         </button>
 
-        {/* Logo unique : mobile et desktop */}
         <Link
+          ref={brandRef}
           href="/"
           className={styles.brand}
-          aria-label="Coopérative de l’Oriental — Accueil"
+          aria-label="Coopérative de l'Oriental — Accueil"
         >
           <Image
             src="/logo-oriental.svg"
             alt=""
-            width={44}
-            height={44}
-            priority
+            width={68}
+            height={68}
             unoptimized
-            className={styles.logoImage}
+            preload
           />
         </Link>
 
-        {/* Navigation desktop */}
-        <nav
-          className={styles.center}
-          aria-label="Navigation principale"
-        >
+        <nav className={styles.center} aria-label="Navigation principale">
           {renderNavigation()}
         </nav>
 
-        {/* Panier dynamique */}
         <Link
           href="/panier"
-          className={`${styles.end} ${styles.iconButton} ${styles.cart}`}
-          aria-label={`Panier : ${count} ${
-            count === 1 ? "article" : "articles"
-          }`}
+          className={`${styles.end} ${styles.iconButton}`}
+          aria-label={`Panier : ${count} ${count === 1 ? "article" : "articles"}`}
         >
           <svg
-            width="24"
-            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.7"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <circle cx="9" cy="21" r="1" />
-            <circle cx="20" cy="21" r="1" />
-            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L23 6H6" />
+            <path d="M1.5 2h3l2.7 12.2a2 2 0 0 0 2 1.6h9a2 2 0 0 0 2-1.5L22.5 6H5.4" />
+            <circle cx="9.5" cy="20.5" r="1.55" />
+            <circle cx="18.5" cy="20.5" r="1.55" />
           </svg>
-
           {count > 0 && (
             <span className={styles.cartCount} aria-hidden="true">
               {count > 99 ? "99+" : count}
@@ -223,60 +161,45 @@ export default function Header() {
         </Link>
       </div>
 
-      {/* Fond sombre du menu mobile */}
-      <div
-        className={`${styles.overlay} ${
-          menuOpen ? styles.overlayOpen : ""
-        }`}
-        onClick={() => closeMenu()}
-        aria-hidden="true"
-      />
-
-      {/* Panneau latéral mobile */}
-      <aside
+      <dialog
         id="mobile-navigation"
-        ref={drawerRef}
-        className={`${styles.drawer} ${
-          menuOpen ? styles.drawerOpen : ""
-        }`}
-        role="dialog"
-        aria-modal={menuOpen ? true : undefined}
+        ref={dialogRef}
+        className={styles.dialog}
         aria-labelledby="mobile-menu-title"
-        aria-hidden={!menuOpen}
-        inert={!menuOpen}
+        onClose={onMenuClosed}
+        onKeyDown={keepFocus}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
       >
-        <div className={styles.drawerHeader}>
-          <h2 id="mobile-menu-title">Menu</h2>
-
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className={styles.closeButton}
-            aria-label="Fermer le menu"
-            onClick={() => closeMenu()}
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              aria-hidden="true"
+        <div className={styles.panel}>
+          <div className={styles.panelHeader}>
+            <h2 id="mobile-menu-title">Menu</h2>
+            <button
+              type="button"
+              aria-label="Fermer le menu"
+              className={styles.closeButton}
+              onClick={closeMenu}
             >
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 5l14 14M19 5 5 19" />
+              </svg>
+            </button>
+          </div>
+          <nav className={styles.mobileLinks} aria-label="Navigation mobile">
+            {renderNavigation(true)}
+          </nav>
         </div>
-
-        <nav
-          className={styles.drawerNavigation}
-          aria-label="Navigation mobile"
-        >
-          {renderNavigation(true)}
-        </nav>
-      </aside>
+      </dialog>
     </header>
   );
 }
