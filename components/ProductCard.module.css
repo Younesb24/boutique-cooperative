@@ -114,6 +114,8 @@
   position: relative;
   z-index: 2;
   margin-top: auto;
+  /* Le bouton d'ajout s'adapte à la largeur de la carte (AddToCart.module.css) */
+  container-type: inline-size;
 }
 
 .secondary {
