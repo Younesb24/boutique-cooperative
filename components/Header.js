@@ -13,7 +13,6 @@ export default function Header() {
 
       <nav className={styles.navigation} aria-label="Navigation principale">
         <Link href="/a-propos">À propos de nous</Link>
-        <Link href="/qr-code">QR code</Link>
         <Link href="/panier">Panier ({count})</Link>
       </nav>
     </header>
