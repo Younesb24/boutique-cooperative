@@ -1,13 +1,6 @@
 import Image from "next/image";
-import { Fraunces } from "next/font/google";
+import { fraunces } from "@/lib/fonts";
 import styles from "./CatalogueIntro.module.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 export default function CatalogueIntro() {
   return (
