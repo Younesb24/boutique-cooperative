@@ -21,6 +21,22 @@ export default async function ProductPage({ params }) {
 
   if (!product) notFound();
 
+  // COOP-36 : partager le nom, le prix et le lien public du produit.
+  const productUrl =
+    `https://boutique-cooperative.vercel.app/produits/${encodeURIComponent(id)}`;
+
+  const shareMessage = [
+    "Découvre ce produit de la Coopérative de l’Oriental :",
+    "",
+    product.name,
+    `Prix : ${product.price} DH`,
+    "",
+    productUrl,
+  ].join("\n");
+
+  const shareUrl =
+    `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+
   return (
     <>
       <Link href="/" className="back-link">
@@ -57,7 +73,19 @@ export default async function ProductPage({ params }) {
             {product.inStock ? "En stock" : "Rupture de stock"}
           </p>
 
-          <AddToCart product={product} />
+          <div className={styles.actions}>
+            <AddToCart product={product} />
+
+            <a
+              href={shareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+              aria-label={`Partager ${product.name} sur WhatsApp (nouvel onglet)`}
+            >
+              Partager sur WhatsApp
+            </a>
+          </div>
 
           <div className={styles.description}>
             <h2>À propos de ce produit</h2>
