@@ -44,6 +44,31 @@
   overflow-wrap: anywhere;
 }
 
+/* COOP-36 : lien de partage, même style discret que « Retour à la boutique » */
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 0 -10px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  color: #5b6b60;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.share:hover {
+  color: #2d6546;
+  background: rgba(45, 101, 70, 0.08);
+}
+
+.share:focus-visible {
+  outline: 2px solid #2d6546;
+  outline-offset: 2px;
+}
+
 .price {
   margin: 0 0 8px;
   color: #203628;
