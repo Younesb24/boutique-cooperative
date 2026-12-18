@@ -235,3 +235,18 @@
   outline: none;
   box-shadow: 0 0 0 3px rgba(47, 107, 58, 0.25);
 }
+
+/* Très petits téléphones : la recherche et le tri restent lisibles */
+@media (max-width: 360px) {
+  .searchInput {
+    font-size: 0.82rem;
+    padding-right: 10px;
+  }
+
+  .sortSelect {
+    width: auto;
+    padding: 0 28px 0 10px;
+    background-position: right 10px center;
+    font-size: 0.8rem;
+  }
+}

@@ -6,22 +6,20 @@
   margin: 20px 0 40px;
 }
 
+/* Photo 4:3 bord à bord, même fond que les cartes (plus de bandes blanches) */
 .imageContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 360px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid #e3e3dc;
+  border: 1px solid #e6e1d6;
   border-radius: 14px;
-  background: #fff;
+  background: #efe7da;
 }
 
 .image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .placeholder {
@@ -47,9 +45,9 @@
 }
 
 .price {
-  margin: 0 0 10px;
-  color: #2f6b3a;
-  font-size: 1.5rem;
+  margin: 0 0 8px;
+  color: #203628;
+  font-size: 1.75rem;
 }
 
 .inStock,
@@ -100,9 +98,9 @@
     margin-top: 12px;
   }
 
+  /* Photo sur toute la largeur, toujours en 4:3 */
   .imageContainer {
-    height: 180px;
-    height: clamp(120px, 25svh, 180px);
+    width: 100%;
   }
 
   .title {

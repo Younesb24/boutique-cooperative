@@ -9,6 +9,8 @@ import {
   buildWhatsAppLink,
 } from "../../lib/whatsapp";
 import { makeReference, recordOrder } from "../../lib/orders";
+import OrderSummary from "../../components/OrderSummary";
+import styles from "./page.module.css";
 
 export default function OrderPage() {
   const { items, total, clearCart } = useCart();
@@ -77,15 +79,25 @@ export default function OrderPage() {
 
   return (
     <>
-      <h1>Commande</h1>
+      <Link href="/panier" className="back-link">
+        Retour au panier
+      </Link>
+      <h1 className={styles.title}>Finaliser ma commande</h1>
 
-      <ClientForm onValid={handleOrder} />
+      {/* Formulaire à gauche, récapitulatif à droite (au-dessus sur téléphone) */}
+      <div className={styles.layout}>
+        <div className={styles.form}>
+          <ClientForm onValid={handleOrder} />
 
-      {error && (
-        <p role="alert" style={{ color: "red" }}>
-          {error}
-        </p>
-      )}
+          {error && (
+            <p role="alert" className={styles.error}>
+              {error}
+            </p>
+          )}
+        </div>
+
+        {items.length > 0 && <OrderSummary items={items} total={total} showItems />}
+      </div>
     </>
   );
 }

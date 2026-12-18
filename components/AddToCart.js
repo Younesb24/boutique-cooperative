@@ -61,71 +61,64 @@ export default function AddToCart({ product, variant }) {
     );
   }
 
+  // Fiche produit : sélecteur − 1 + et grand bouton (même style que les cartes)
   return (
-    <div
-      className="add-to-cart"
-      style={{
-        display: "inline-flex",
-        flexDirection: "column",
-        alignItems: "stretch",
-        maxWidth: "100%",
-        gap: "12px"
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "12px"
-        }}
-      >
-        <label>
-          Quantité{" "}
-          <input
-            type="number"
-            min="1"
-            max="99"
-            value={quantity}
-            disabled={isOutOfStock}
-            onChange={(e) => {
-              setQuantity(Math.max(1, Math.min(99, Number(e.target.value) || 1)));
-              setAdded(false);
-            }}
-          />
-        </label>
+    <div className={styles.page}>
+      {!isOutOfStock && (
+        <div className={styles.pageRow}>
+          <div className={`${styles.stepper} ${styles.stepperLarge}`} role="group" aria-label="Quantité">
+            <button
+              type="button"
+              onClick={() => {
+                setQuantity((q) => Math.max(1, q - 1));
+                setAdded(false);
+              }}
+              disabled={quantity <= 1}
+              aria-label="Retirer un"
+            >
+              −
+            </button>
+            <span aria-live="polite">{quantity}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setQuantity((q) => Math.min(99, q + 1));
+                setAdded(false);
+              }}
+              disabled={quantity >= 99}
+              aria-label="Ajouter un"
+            >
+              +
+            </button>
+          </div>
 
-        <button
-          type="button"
-          className="btn"
-          onClick={handleAdd}
-          disabled={isOutOfStock}
-          style={{
-            opacity: isOutOfStock ? 0.5 : 1,
-            cursor: isOutOfStock ? "not-allowed" : "pointer"
-          }}
-        >
-          Ajouter au panier
-        </button>
-      </div>
+          <button type="button" className={`${styles.addButton} ${styles.addLarge}`} onClick={handleAdd}>
+            Ajouter au panier
+          </button>
+        </div>
+      )}
 
       {/* COOP-20 : proposer une précommande en cas de rupture
           COOP-32 : elle passe par sa propre page, comme la commande */}
       {isOutOfStock && (
-        <Link
-          href={`/precommande/${product.id}`}
-          className="btn"
-          style={{ width: "100%", boxSizing: "border-box", textAlign: "center" }}
-        >
+        <Link href={`/precommande/${product.id}`} className={`${styles.addButton} ${styles.addLarge}`}>
           Précommander sur WhatsApp
         </Link>
       )}
 
       {added && !isOutOfStock && (
-        <p className="success">
-          ✓ Ajouté au panier. <Link href="/panier">Voir mon panier</Link>
+        <p className={styles.addedNote} role="status">
+          <span>✓ Ajouté au panier</span>
+          <Link href="/panier">Voir mon panier →</Link>
         </p>
       )}
+
+      {/* Rassurer au moment de l'achat */}
+      <ul className={styles.reassure}>
+        <li>Commande confirmée avec la coopérative sur WhatsApp</li>
+        <li>Aucun paiement en ligne</li>
+        <li>Produits du terroir, sélectionnés par la coopérative</li>
+      </ul>
     </div>
   );
 }

@@ -5,6 +5,6 @@ import { getProducts } from "@/lib/products";
 export async function GET() {
   const products = await getProducts();
   return Response.json(
-    products.map(({ id, name, price, inStock }) => ({ id, name, price, inStock }))
+    products.map(({ id, name, price, inStock, image }) => ({ id, name, price, inStock, image }))
   );
 }

@@ -69,7 +69,9 @@ export default async function ProductPage({ params }) {
                 <strong>Origine :</strong> {product.origin}
               </li>
               <li>
-                <strong>Poids :</strong> {product.weight}
+                {/* Litres ou millilitres : « Contenance », sinon « Poids » */}
+                <strong>{/\b(ml|cl|l)$/i.test(String(product.weight).trim()) ? "Contenance" : "Poids"} :</strong>{" "}
+                {product.weight}
               </li>
             </ul>
           </div>

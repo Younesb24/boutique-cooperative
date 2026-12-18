@@ -25,8 +25,8 @@ export default function CatalogueIntro() {
         className={styles.grove}
         src="/images/oliveraie.webp"
         alt=""
-        width={1200}
-        height={450}
+        width={1040}
+        height={390}
         unoptimized
         priority
       />

@@ -122,7 +122,7 @@ export default function Header() {
           aria-label="Coopérative de l'Oriental — Accueil"
         >
           <Image
-            src="/logo-oriental.svg"
+            src="/logo-oriental.webp"
             alt=""
             width={68}
             height={68}
