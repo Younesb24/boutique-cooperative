@@ -48,9 +48,8 @@
   width: 100%;
   max-width: 280px;
   height: auto;
-  /* Le papier de la gravure devient blanc avant de se fondre dans l’ivoire. */
-  filter: contrast(1.18);
-  mix-blend-mode: multiply;
+  /* Le fond de la gravure est transparent dans le fichier : plus besoin de
+     filter ni de mix-blend-mode (non appliqués ensemble par Safari iPhone). */
 }
 
 @media (min-width: 768px) {

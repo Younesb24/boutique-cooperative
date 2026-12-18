@@ -66,7 +66,11 @@ export function CartProvider({ children }) {
           const current = byId.get(item.id);
           if (!current || !current.inStock) {
             removed.set(item.id, item.name);
-          } else if (current.price !== item.price || current.name !== item.name) {
+          } else if (
+            current.price !== item.price ||
+            current.name !== item.name ||
+            (current.image || "") !== (item.image || "")
+          ) {
             updates.set(item.id, current);
             if (current.price !== item.price) priceChanged.push(current.name);
           }
@@ -76,7 +80,10 @@ export function CartProvider({ children }) {
         setItems((prev) =>
           prev
             .filter((i) => !removed.has(i.id))
-            .map((i) => (updates.has(i.id) ? { ...i, name: updates.get(i.id).name, price: updates.get(i.id).price } : i))
+            .map((i) => {
+              const u = updates.get(i.id);
+              return u ? { ...i, name: u.name, price: u.price, image: u.image || "" } : i;
+            })
         );
 
         const messages = [];
@@ -106,7 +113,13 @@ export function CartProvider({ children }) {
       }
       return [
         ...prev,
-        { id: product.id, name: product.name, price: product.price, quantity: Math.min(quantity, MAX_QTY) },
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image || "", // miniature du panier et du récapitulatif
+          quantity: Math.min(quantity, MAX_QTY),
+        },
       ];
     });
   }
