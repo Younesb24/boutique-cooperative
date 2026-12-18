@@ -31,7 +31,9 @@ function sortProducts(list, sort) {
   if (sort === "prix-asc") return [...list].sort((a, b) => a.price - b.price);
   if (sort === "prix-desc") return [...list].sort((a, b) => b.price - a.price);
   if (sort === "nouveautes") return [...list].reverse();
-  return list;
+  // COOP-38 : priorité aux coups de cœur uniquement pour le tri par défaut.
+  // Le tri stable conserve l’ordre de la Sheet à l’intérieur de chaque groupe.
+  return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
 }
 
 // COOP-41 : nombre de produits affichés d'un coup, puis « Voir plus »
