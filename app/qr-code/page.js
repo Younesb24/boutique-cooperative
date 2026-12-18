@@ -1,60 +1,122 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Fraunces } from "next/font/google";
 import styles from "./page.module.css";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata = {
-  title: "Tester la boutique — Coopérative de l’Oriental",
-  description: "Scannez le QR code pour ouvrir la boutique sur votre téléphone.",
+  title: "Notre stand — Coopérative de l’Oriental",
+  description: "Scannez le QR code pour découvrir notre boutique.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
+
+const SHOP_URL = "https://boutique-cooperative.vercel.app/";
+
+const TEAM = [
+  "Ilyas Amrani",
+  "Younes Bouazzaoui",
+  "Maroua Ouriemchi",
+  "Yasmine Larrach",
+];
 
 export default function QrCodePage() {
   return (
-    <section className={styles.page}>
-      <Link href="/" className={styles.back}>
-        ← Retour à la boutique
-      </Link>
+    <section className={styles.page} aria-labelledby="stand-title">
+      <Image
+        src="/images/oliveraie.webp"
+        alt=""
+        width={1040}
+        height={390}
+        className={styles.landscape}
+        unoptimized
+        priority
+      />
 
-      <div className={styles.card}>
-        <h1>La boutique sur votre téléphone</h1>
+      <div className={styles.masthead}>
+        <div className={styles.brand}>
+          <Image
+            src="/logo-oriental.webp"
+            alt="Logo de la Coopérative de l’Oriental"
+            width={112}
+            height={112}
+            className={styles.logo}
+            unoptimized
+            priority
+          />
+        </div>
+      </div>
 
-        <p className={styles.description}>
-          Ouvrez l’appareil photo de votre téléphone, visez le QR
-          code et appuyez sur le lien proposé.
-        </p>
+      <div className={styles.content}>
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>
+            Depuis 2005 · Oriental, Maroc
+          </p>
 
-        <Image
-          src="/images/qr-boutique.png"
-          alt="QR code vers la boutique Coopérative de l’Oriental"
-          width={320}
-          height={320}
-          className={styles.qr}
-          priority
-        />
-
-        <a
-          href="https://boutique-cooperative.vercel.app/"
-          className={styles.address}
-        >
-          boutique-cooperative.vercel.app
-        </a>
-
-        <div className={styles.actions}>
-          <a
-            href="/images/qr-boutique.png"
-            download="qr-boutique-cooperative.png"
-            className="btn"
+          <h1
+            id="stand-title"
+            className={`${fraunces.className} ${styles.title}`}
           >
-            Télécharger le QR code
-          </a>
+            Le terroir
+            <br />
+            <em>de l’Oriental.</em>
+          </h1>
 
-          <Link href="/" className={styles.catalogueLink}>
-            Voir le catalogue
-          </Link>
+          <p className={styles.introduction}>
+            Huiles, miels, épices et artisanat.
+            <br />
+            <strong>Une découverte à partager.</strong>
+          </p>
         </div>
 
-        <p className={styles.note}>
-          Le fichier téléchargé peut être ajouté à l’affiche du stand.
+        <div className={styles.scan}>
+          <a
+            href={SHOP_URL}
+            className={styles.qrFrame}
+            aria-label="Ouvrir la boutique Coopérative de l’Oriental"
+          >
+            <Image
+              src="/images/qr-boutique.png"
+              alt="QR code pour ouvrir notre boutique sur votre téléphone"
+              width={1200}
+              height={1200}
+              className={styles.qr}
+              unoptimized
+              priority
+            />
+          </a>
+
+          <a href={SHOP_URL} className={styles.address}>
+            boutique-cooperative.vercel.app
+          </a>
+
+          <p className={styles.instructions}>
+            <strong>
+              Scannez avec l’appareil photo de votre téléphone.
+            </strong>
+          </p>
+        </div>
+      </div>
+
+      <div className={styles.credits}>
+        <p className={styles.teamLabel}>
+          ENSA Oujda · Projet Scrum · Groupe 12
         </p>
+
+        <ul className={styles.team}>
+          {TEAM.map((name) => (
+            <li key={name}>
+              <strong>{name}</strong>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
