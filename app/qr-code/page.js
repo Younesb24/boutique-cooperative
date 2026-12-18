@@ -21,7 +21,7 @@ export const metadata = {
 const SHOP_URL = "https://boutique-cooperative.vercel.app/";
 
 const TEAM = [
-  "Ilyas Amrani",
+  "Ilias Amrani",
   "Younes Bouazzaoui",
   "Maroua Ouriemchi",
   "Yasmine Larrach",
