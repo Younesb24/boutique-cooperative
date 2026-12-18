@@ -10,11 +10,21 @@ export default function ProductCard({ product }) {
 
   return (
     <article className={styles.card}>
-      {product.image ? (
-        <img src={product.image} alt="" className={styles.photo} loading="lazy" />
-      ) : (
-        <div className={`${styles.photo} ${styles.placeholder}`}>Photo à venir</div>
-      )}
+      <div className={styles.visual}>
+        {product.image ? (
+          <img src={product.image} alt="" className={styles.photo} loading="lazy" />
+        ) : (
+          <div className={`${styles.photo} ${styles.placeholder}`}>Photo à venir</div>
+        )}
+        {product.featured && (
+          <span className={styles.featured}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21C9 18.6 1.3 13.55 1.3 7.85 1.3 4.6 3.59 2.5 6.89 2.5 9.22 2.5 10.83 3.96 12 5.56 13.16 3.96 14.78 2.5 17.1 2.5 20.4 2.5 22.7 4.6 22.7 7.85 22.7 13.58 15 18.6 12 21Z" />
+            </svg>
+            Coup de cœur
+          </span>
+        )}
+      </div>
 
       <div className={styles.body}>
         {/* COOP-39 : le lien du titre couvre toute la carte */}

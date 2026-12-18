@@ -61,6 +61,16 @@ Les produits viennent d'une **Google Sheet** publiée en CSV. Le site la relit t
 
 Sans `PRODUCTS_CSV_URL` (en local par exemple), le site utilise `data/products.json`.
 
+## Mettre un produit en avant — COOP-38
+
+Sur l’onglet des produits, ajouter une colonne `vedette` après `visible` (K dans le modèle).
+Écrire `oui` pour afficher le badge « Coup de cœur » et placer le produit en tête du catalogue.
+Écrire `non` ou laisser la cellule vide pour retirer la mise en avant. La colonne est facultative.
+
+Seuls les produits visibles peuvent apparaître. Le tri par défaut garde l’ordre des lignes dans chaque groupe.
+Les tris par prix et par nouveauté restent prioritaires. Les filtres et la recherche restent actifs.
+La mise à jour suit le même délai de cache que les autres colonnes.
+
 ## Suivi des commandes (gérant) — COOP-32
 Chaque commande (`CMD-…`) et pré-commande (`PRE-…`) est ajoutée automatiquement à l'onglet **« Commandes »** de la Google Sheet « Gestion - Coopérative », avec le statut **« À confirmer »**.
 
