@@ -27,7 +27,7 @@
   color: #8c1d18;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;

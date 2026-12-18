@@ -1,7 +1,8 @@
 /* Récapitulatif (panier et commande) */
 .summary {
   position: sticky;
-  top: 24px;
+  /* sous l'en-tête collant (88 px sur ordinateur) */
+  top: 112px;
   padding: 24px;
   background: #ffffff;
   border: 1px solid #e6e1d6;
@@ -103,6 +104,12 @@
   color: #203628 !important;
   font-size: 1.15rem !important;
   font-weight: 700;
+}
+
+.totalHint {
+  color: #6b766c;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .note {

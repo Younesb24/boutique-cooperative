@@ -98,9 +98,9 @@
     margin-top: 12px;
   }
 
+  /* Photo sur toute la largeur, toujours en 4:3 */
   .imageContainer {
-    height: 180px;
-    height: clamp(120px, 25svh, 180px);
+    width: 100%;
   }
 
   .title {

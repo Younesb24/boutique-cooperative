@@ -117,7 +117,7 @@ export default function AddToCart({ product, variant }) {
       <ul className={styles.reassure}>
         <li>Commande confirmée avec la coopérative sur WhatsApp</li>
         <li>Aucun paiement en ligne</li>
-        <li>Produits de l'Oriental, préparés par nos membres</li>
+        <li>Produits du terroir, sélectionnés par la coopérative</li>
       </ul>
     </div>
   );

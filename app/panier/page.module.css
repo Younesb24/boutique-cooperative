@@ -232,11 +232,15 @@
   width: 100%;
 }
 
-/* Tablette : récapitulatif sous les articles */
-@media (max-width: 900px) {
+/* Tablette et petit ordinateur : récapitulatif sous les articles */
+@media (max-width: 1100px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .layout > aside {
+    position: static;
   }
 }
 

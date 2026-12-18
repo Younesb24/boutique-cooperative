@@ -39,7 +39,9 @@ export default function OrderSummary({ items, total, showItems = false, children
           <dd className={styles.muted}>Convenue sur WhatsApp</dd>
         </div>
         <div className={styles.total}>
-          <dt>Total</dt>
+          <dt>
+            Total <span className={styles.totalHint}>hors livraison</span>
+          </dt>
           <dd>{total} DH</dd>
         </div>
       </dl>

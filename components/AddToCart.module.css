@@ -137,6 +137,7 @@
 }
 
 .addLarge {
+  flex: none;
   height: 52px;
   font-size: 1.02rem;
   text-decoration: none;

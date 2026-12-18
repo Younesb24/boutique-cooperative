@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import styles from "./CatalogueList.module.css";
 
@@ -37,18 +37,87 @@ function sortProducts(list, sort) {
 // COOP-41 : nombre de produits affichés d'un coup, puis « Voir plus »
 const PAGE_SIZE = 16;
 
+// Texte comparable : sans accents, minuscules, apostrophes (' ’) et tirets
+// remplacés par des espaces, « 500 ml » collé en « 500ml ».
 function normalize(text) {
   return text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/['’‘`´\-–—]/g, " ")
+    .replace(/(\d)\s+(ml|cl|l|g|kg)\b/g, "$1$2")
+    .replace(/\s+/g, " ")
+    .trim();
 }
+
+// Petits mots ignorés : « huile d'olive » trouve aussi « huile olive »
+const STOP_WORDS = new Set(["d", "de", "du", "des", "la", "le", "les", "l", "a", "au", "aux", "en", "et"]);
+
+// COOP-17 : un produit correspond si chaque mot recherché apparaît dans son nom,
+// dans n'importe quel ordre (« olive 500ml » trouve « Huile d'olive … 500 ml »).
+function matches(product, query) {
+  const words = normalize(query).split(" ").filter((w) => w && !STOP_WORDS.has(w));
+  if (words.length === 0) return true;
+  const name = normalize(product.name);
+  return words.every((word) => name.includes(word));
+}
+
+// Le catalogue retrouve filtre, recherche, tri, « Voir plus » et position
+// quand on revient d'une fiche produit (mémorisés pour l'onglet en cours).
+const STATE_KEY = "catalogue-etat";
+const SCROLL_KEY = "catalogue-defilement";
 
 export default function CatalogueList({ products }) {
   const [category, setCategory] = useState("tous");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("defaut");
   const [shown, setShown] = useState(PAGE_SIZE);
+  const restored = useRef(false);
+
+  // Relire l'état mémorisé au retour sur le catalogue
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
+      if (saved) {
+        if (typeof saved.category === "string") setCategory(saved.category);
+        if (typeof saved.search === "string") setSearch(saved.search);
+        if (typeof saved.sort === "string" && SORTS[saved.sort]) setSort(saved.sort);
+        if (Number.isInteger(saved.shown) && saved.shown >= PAGE_SIZE) setShown(saved.shown);
+      }
+    } catch {
+      // stockage indisponible : on garde l'état par défaut
+    }
+    restored.current = true;
+  }, []);
+
+  // Mémoriser l'état à chaque changement
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({ category, search, sort, shown }));
+    } catch {}
+  }, [category, search, sort, shown]);
+
+  // Revenir à la même position après l'ouverture d'une fiche produit
+  useEffect(() => {
+    let y = null;
+    try {
+      y = sessionStorage.getItem(SCROLL_KEY);
+      sessionStorage.removeItem(SCROLL_KEY);
+    } catch {}
+    if (y !== null) {
+      // attendre que les produits mémorisés soient affichés
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, Number(y))));
+    }
+  }, []);
+
+  function rememberScroll(event) {
+    if (event.target.closest && event.target.closest('a[href^="/produits/"]')) {
+      try {
+        sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+      } catch {}
+    }
+  }
 
   const categories = [
     ...new Set(products.map((product) => product.category).filter(Boolean)),
@@ -60,12 +129,8 @@ export default function CatalogueList({ products }) {
       ? products
       : products.filter((product) => product.category === category);
 
-  // COOP-17 — Rechercher par nom.
-  const query = normalize(search.trim());
-
-  const found = categoryProducts.filter((product) =>
-    normalize(product.name).includes(query)
-  );
+  // COOP-17 — Rechercher par nom (mots dans n'importe quel ordre).
+  const found = categoryProducts.filter((product) => matches(product, search));
 
   // COOP-37 — Trier (s'applique après le filtre et la recherche).
   const visible = sortProducts(found, sort);
@@ -136,7 +201,7 @@ export default function CatalogueList({ products }) {
                 setSearch(event.target.value);
                 setShown(PAGE_SIZE);
               }}
-              placeholder="Rechercher un produit"
+              placeholder="Rechercher"
             />
           </div>
 
@@ -166,13 +231,13 @@ export default function CatalogueList({ products }) {
 
       {visible.length === 0 ? (
         <p role="status">
-          {query
+          {search.trim()
             ? "Aucun produit ne correspond à votre recherche dans cette catégorie."
             : "Aucun produit dans cette catégorie pour le moment."}
         </p>
       ) : (
         <>
-          <div className="grid">
+          <div className="grid" onClickCapture={rememberScroll}>
             {visible.slice(0, shown).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
