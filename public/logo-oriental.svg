@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="47 47 1160 1160" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="627" x2="627" y1="111" y2="1143">
+      <stop stop-color="#DBA032"/>
+      <stop offset=".28" stop-color="#F5B917"/>
+      <stop offset=".48" stop-color="#FED42A"/>
+      <stop offset=".68" stop-color="#FEFA92"/>
+      <stop offset=".83" stop-color="#FED42A"/>
+      <stop offset="1" stop-color="#F7AA0A"/>
+    </linearGradient>
+    <linearGradient id="fruit" x1=".5" y1="0" x2=".55" y2="1">
+      <stop stop-color="#FBB31B"/>
+      <stop offset=".5" stop-color="#FFE551"/>
+      <stop offset="1" stop-color="#FFFBA8"/>
+    </linearGradient>
+    <filter id="bloom" filterUnits="userSpaceOnUse" x="47" y="47" width="1160" height="1160" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="27" in="SourceGraphic"/>
+      <feOffset dy="14"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".48"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#bloom)"><g fill="url(#gold)" fill-rule="evenodd">
+
+    <path d="M755 285 L627 157 L489.34 294.66 H294.66 V489.34 L157 627 L294.66 764.66 V959.34 H489.34 L627 1097 L764.66 959.34 H959.34 V764.66 L1097 627 L982 512" fill="none" stroke="url(#gold)" stroke-width="64"/>
+    <path d="M267 954 C286 783 333 798 318 687 C287 502 443 439 549 390 C502 457 555 526 454 618 C379 676 348 685 338 746 C446 619 583 594 606 520 C622 470 566 438 582 353 Q587 312 566 276 C693 310 719 432 617 540 C682 501 704 464 735 397 C851 161 1024 211 1107 145 C1054 285 1014 349 862 394 C750 428 711 458 658 522 C772 476 811 374 1011 417 C917 472 956 527 759 517 Q748 517 726 520 Q792 523 820 582 L791 596 Q752 519 637 565 Q734 569 729 655 L698 654 C695 551 551 592 457 665 Q360 741 338 853 C439 657 564 708 615 669 C503 882 383 772 328 950 Z"/>
+    <g fill="url(#fruit)">
+      <ellipse cx="696" cy="733" rx="72" ry="94" transform="rotate(13 696 733)"/>
+      <ellipse cx="837" cy="640" rx="62" ry="85" transform="rotate(-35 837 640)"/>
+    </g>
+  </g>
+  </g>
+</svg>

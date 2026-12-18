@@ -4,7 +4,12 @@
 import { useState } from "react";
 import styles from "./ClientForm.module.css";
 
-export default function ClientForm({ onValid }) {
+// COOP-32 : titre et bouton personnalisables (réutilisé pour la pré-commande)
+export default function ClientForm({
+  onValid,
+  title = "Informations client",
+  submitLabel = "Commander sur WhatsApp",
+}) {
   const [client, setClient] = useState({
     nom: "",
     telephone: "",
@@ -66,7 +71,8 @@ export default function ClientForm({ onValid }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>      <h2>Informations client</h2>
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <h2>{title}</h2>
 
       <p>Veuillez renseigner vos coordonnées.</p>
 
@@ -121,8 +127,8 @@ export default function ClientForm({ onValid }) {
         )}
       </div>
 
-      <button type="submit">
-       Commander sur WhatsApp
+      <button type="submit" className="btn">
+        {submitLabel}
       </button>
 
       {success && (

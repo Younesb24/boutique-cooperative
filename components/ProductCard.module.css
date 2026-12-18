@@ -1,0 +1,180 @@
+/* COOP-22 : carte produit */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e6e1d6;
+  border-radius: 14px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(32, 54, 40, 0.1);
+  transform: translateY(-2px);
+}
+
+.card:focus-within {
+  box-shadow: 0 0 0 3px rgba(45, 101, 70, 0.25);
+}
+
+/* Photo 4:3 bord à bord */
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #efe7da;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7b857c;
+  font-size: 0.9rem;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #203628;
+}
+
+/* COOP-39 : le lien du titre s'étend à toute la carte */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.price {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #203628;
+}
+
+.inStock,
+.outOfStock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.inStock {
+  color: #2d6546;
+}
+
+.outOfStock {
+  color: #b3261e;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Actions alignées en bas de chaque carte, au-dessus du lien de la carte */
+.actions {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  /* Le bouton d'ajout s'adapte à la largeur de la carte (AddToCart.module.css) */
+  container-type: inline-size;
+}
+
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 1px solid #2d6546;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2d6546;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.secondary:hover {
+  background: #f1f6f0;
+}
+
+/* Téléphone : cartes plus serrées */
+@media (max-width: 600px) {
+  .body {
+    gap: 8px;
+    padding: 10px 10px 12px;
+  }
+
+  .title {
+    font-size: 0.9rem;
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .price {
+    font-size: 1.05rem;
+  }
+
+  .inStock,
+  .outOfStock {
+    font-size: 0.78rem;
+  }
+
+  .secondary {
+    height: 40px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

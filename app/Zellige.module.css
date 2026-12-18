@@ -1,0 +1,66 @@
+/* COOP-29 · Le décor commence juste sous l’en-tête. */
+.catalogue {
+  position: relative;
+  isolation: isolate;
+  margin-top: -16px; /* Compense uniquement le padding supérieur de main. */
+  background-color: #FBF8F1;
+}
+
+.zellige { display: none; }
+
+@media screen and (min-width: 1360px) {
+  .zellige {
+    --opacite-zellige: 0.20;
+    --demi-grille: 620px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    display: flex;
+    justify-content: space-between;
+    max-height: 912px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .zellige > span {
+    position: relative;
+    width: clamp(0px, 50% - var(--demi-grille), 240px);
+    background-color: #F8F3E7;
+  }
+
+  .zellige > span:last-child {
+    transform: scaleX(-1);
+  }
+
+  .zellige > span::before,
+  .zellige > span::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  /* Le réglage de 20 % s’applique uniquement au motif. */
+  .zellige > span::before {
+    background: url("/images/zellige.svg") -22px -88px / 158px 158px repeat;
+    opacity: var(--opacite-zellige);
+  }
+
+  /* Fondu dans l’ivoire vers la grille et vers le bas de page. */
+  .zellige > span::after {
+    background:
+      linear-gradient(to bottom,
+        rgb(251 248 241 / 10.1%) 0,
+        rgb(251 248 241 / 2%) 132px,
+        rgb(251 248 241 / 67%) 695px,
+        rgb(251 248 241 / 95%) 867px,
+        #FBF8F1 912px),
+      linear-gradient(to right,
+        rgb(251 248 241 / 4%) 0,
+        rgb(251 248 241 / 26%) 36%,
+        #FBF8F1 96%);
+  }
+}

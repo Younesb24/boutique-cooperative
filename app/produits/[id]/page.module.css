@@ -1,0 +1,143 @@
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  margin: 20px 0 40px;
+}
+
+/* Photo 4:3 bord à bord, même fond que les cartes (plus de bandes blanches) */
+.imageContainer {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #e6e1d6;
+  border-radius: 14px;
+  background: #efe7da;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #666;
+  background: #eeeee8;
+}
+
+.details {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #1f2a1f;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* COOP-36 : lien de partage, même style discret que « Retour à la boutique » */
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 0 -10px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  color: #5b6b60;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.share:hover {
+  color: #2d6546;
+  background: rgba(45, 101, 70, 0.08);
+}
+
+.share:focus-visible {
+  outline: 2px solid #2d6546;
+  outline-offset: 2px;
+}
+
+.price {
+  margin: 0 0 8px;
+  color: #203628;
+  font-size: 1.75rem;
+}
+
+.inStock,
+.outOfStock {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.inStock {
+  color: #2f6b3a;
+}
+
+.outOfStock {
+  color: #b3261e;
+}
+
+.description {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e3dc;
+}
+
+.description h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.description p {
+  margin: 0 0 16px;
+  color: #505b4d;
+  line-height: 1.7;
+}
+
+.attributes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #505b4d;
+}
+
+@media (max-width: 600px) {
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  /* Photo sur toute la largeur, toujours en 4:3 */
+  .imageContainer {
+    width: 100%;
+  }
+
+  .title {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+  }
+
+  .price {
+    font-size: 1.3rem;
+  }
+
+  .description {
+    margin-top: 20px;
+  }
+}

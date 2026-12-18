@@ -61,6 +61,18 @@ Les produits viennent d'une **Google Sheet** publiée en CSV. Le site la relit t
 
 Sans `PRODUCTS_CSV_URL` (en local par exemple), le site utilise `data/products.json`.
 
+## Suivi des commandes (gérant) — COOP-32
+Chaque commande (`CMD-…`) et pré-commande (`PRE-…`) est ajoutée automatiquement à l'onglet **« Commandes »** de la Google Sheet « Gestion - Coopérative », avec le statut **« À confirmer »**.
+
+1. Dans la Sheet : Extensions → Apps Script → coller `docs/apps-script-commandes.gs`, changer `SECRET`, enregistrer.
+2. Exécuter une fois la fonction `installer` (crée l'onglet, les en-têtes et la liste déroulante du statut).
+3. Déployer → Nouveau déploiement → Application Web (Exécuter en tant que : Moi, Accès : Tout le monde) → copier l'URL `/exec`.
+4. Dans Vercel : `ORDERS_WEBHOOK_URL` = cette URL, `ORDERS_SECRET` = le même mot que `SECRET`, puis Redeploy.
+
+**Statut :** le site enregistre la commande quand elle est *préparée* ; il ne peut pas savoir si le client a appuyé sur « Envoyer » dans WhatsApp. Quand le message arrive, le gérant retrouve la référence dans l'onglet et passe le statut à **Confirmée**, puis **Livrée** (ou **Annulée**).
+
+L'onglet « Commandes » contient des données clients : il ne doit **jamais** être publié sur le Web (seul l'onglet catalogue l'est).
+
 ## Mise en ligne
 Vercel est relié au repo : chaque merge sur `main` redéploie automatiquement le site de démo.
 Variable d'environnement définie dans Vercel : `NEXT_PUBLIC_WHATSAPP_NUMBER` (numéro qui reçoit les commandes de démo).
