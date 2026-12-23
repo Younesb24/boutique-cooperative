@@ -2,7 +2,7 @@
 
 Une boutique en ligne pour une coopérative locale de l'Oriental (huile d'olive, miel, épices, artisanat). Le client parcourt le catalogue, remplit son panier et envoie sa commande en un clic sur WhatsApp. Le gérant gère tout depuis une Google Sheet, sans écrire une ligne de code.
 
-Projet Scrum du module **Gestion de Projet Informatique** · ENSA Oujda · MGSI · A.U. 2026/2027 · sujet n°12.
+Projet Scrum du module **Gestion de Projet Informatique** · ENSA Oujda · MGSI · A.U. 2026/2027 · groupe 3 · sujet n°12.
 
 | | |
 |---|---|
@@ -55,10 +55,10 @@ Un site simple et rapide sur téléphone, où la commande se termine dans une co
 
 | Membre | Rôle Scrum | Contributions principales |
 |---|---|---|
-| **Younes BOUAZZAOUI** | Product Owner + Developer | Product Goal, backlog et priorisation, critères d'acceptation et briefs graphiques, revue de chaque PR, Google Sheet produits, suivi des commandes (Apps Script), tri, « Voir plus », finitions mobile |
-| **Yasmine LARRACH** | Scrum Master + Developer | Animation des événements Scrum, formulaire client, gestion du stock, ajout au panier depuis le catalogue, carte cliquable, en-tête et logo, bandeau « Le terroir de l'Oriental » |
-| **Ilias AMRANI** | Developer · dépôt et mise en ligne | Dépôt GitHub et déploiement Vercel, catalogue et panier, panier persistant, panier vidé après commande, pied de page, coups de cœur |
-| **Maroua OURIEMCHI** | Developer · tests et WhatsApp | Envoi de la commande WhatsApp, recherche, numéro de commande, page « À propos », fiche produit, partage WhatsApp, QR code, tests des previews |
+| **Younes BOUAZZAOUI** | Product Owner + Developer | Product Goal, backlog et priorisation, critères d'acceptation et briefs graphiques, revue de chaque PR, dépôt GitHub et déploiement Vercel, panier, Google Sheet produits, filtre par catégorie, suivi des commandes (Apps Script), tri, suggestions, « Voir plus », finitions mobile |
+| **Yasmine LARRACH** | Scrum Master (3 sprints) + Developer | Animation des événements Scrum, formulaire client, gestion du stock, ajout au panier depuis le catalogue, carte cliquable, en-tête et logo, bandeau « Le terroir de l'Oriental » |
+| **Ilias AMRANI** | Developer | Liste des produits et fiche produit, panier persistant, panier vidé après commande, pied de page, coups de cœur |
+| **Maroua OURIEMCHI** | Developer | Envoi de la commande WhatsApp, recherche, numéro de commande, page « À propos », fiche produit, partage WhatsApp, QR code, tests des previews |
 
 ---
 
@@ -83,8 +83,8 @@ Un site simple et rapide sur téléphone, où la commande se termine dans une co
 
 | Événement | Comment nous l'avons tenu |
 |---|---|
-| **Sprint Planning** | Au début de chaque sprint (le premier le 29 novembre) : objectif du sprint, choix et estimation des stories, répartition |
-| **Daily Scrum** | En ligne, chaque soir de 23 h 30 à minuit : fait hier, prévu aujourd'hui, blocages |
+| **Sprint Planning** | Au début de chaque sprint (le premier le 30 novembre) : objectif du sprint, choix et estimation des stories, répartition |
+| **Daily Scrum** | Sur WhatsApp, chaque soir à 23 h : fait hier, prévu aujourd'hui, blocages |
 | **Sprint Review** | Démonstration de l'incrément sur le site en ligne, retours du PO, ajout des nouvelles idées au backlog |
 | **Sprint Retrospective** | Ce qui a marché, ce qui a bloqué, une ou deux actions concrètes pour le sprint suivant (voir [section 5](#5-ce-que-nous-avons-appris-et-ajusté)) |
 
@@ -102,7 +102,7 @@ Chaque Pull Request contient cette liste. Le PO ne fusionne qu'une fois tout coc
 La clé `COOP-XX` dans le nom de branche, le commit et le titre de PR relie automatiquement le code au ticket : depuis Jira, on voit la branche, les commits et l'état de la PR de chaque story. C'est ce qui rend notre avancement traçable de bout en bout.
 
 ### En chiffres
-- **29 Pull Requests fusionnées** dans `main`, toutes relues par un autre membre (branche `main` protégée : PR + 1 approbation obligatoires).
+- **30 Pull Requests fusionnées** dans `main`, toutes relues par un autre membre (branche `main` protégée : PR + 1 approbation obligatoires).
 - **Une preview Vercel par PR**, testée avant chaque merge.
 - **Aucun push direct sur `main`** après le code de départ : tout est passé par une PR.
 
@@ -110,7 +110,7 @@ La clé `COOP-XX` dans le nom de branche, le commit et le titre de PR relie auto
 
 ## 4. Les trois sprints
 
-Les stories ci-dessous sont classées selon la date de leur merge dans `main`.
+Les stories ci-dessous sont classées selon leur sprint dans Jira.
 
 ### Sprint 1 · 30 nov. → 6 déc. · Le parcours minimal de bout en bout
 Objectif : qu'un client puisse déjà commander, même simplement.
@@ -135,9 +135,8 @@ Objectif : sortir le catalogue du code et rendre la boutique utilisable avec un 
 | COOP-20 | Gestion du stock et précommande |
 | COOP-18 | Panier conservé dans le navigateur et vérifié avec le catalogue |
 | COOP-26 | Ajout au panier directement depuis le catalogue |
-| COOP-34 | Page « À propos » de la coopérative |
 
-### Sprint 3 · 14 → 20 déc. · Confiance, finitions et suivi
+### Sprint 3 · 12 → 20 déc. · Confiance, finitions et suivi
 Objectif : une boutique crédible et soignée, et un gérant qui suit ses commandes.
 
 | Story | Contenu |
@@ -145,7 +144,7 @@ Objectif : une boutique crédible et soignée, et un gérant qui suit ses comman
 | COOP-31 | Panier vidé après l'envoi de la commande |
 | COOP-39 | Carte produit entièrement cliquable |
 | COOP-32 | Suivi des commandes dans la Sheet + tableau de bord du gérant |
-| COOP-34 | Aperçu « À propos » sur l'accueil |
+| COOP-34 | Page « À propos » de la coopérative et aperçu sur l'accueil |
 | COOP-27 | Fiche produit repensée (photo, disposition, mobile) |
 | COOP-33 | Suggestions « Vous aimerez aussi » |
 | COOP-37 | Tri par prix et nouveautés |
